@@ -16,7 +16,9 @@ MonoBehaviour:
   spawnInterval: 1.23
   entries:
   - zombieData: {fileID: 11400000, guid: 58c8d86096b9c274eb236f702282d961, type: 2}
-    count: 5
+    count: 4
   - zombieData: {fileID: 11400000, guid: d211a617f2855a94a93e1fb690f1187c, type: 2}
     count: 4
+  - zombieData: {fileID: 11400000, guid: f656af72646b44846951266496b8e67d, type: 2}
+    count: 2
   spawnEasterEgg: 0
