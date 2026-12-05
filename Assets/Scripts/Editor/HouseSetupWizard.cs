@@ -17,9 +17,9 @@ namespace Apocalypse62.EditorTools
         private const string PrefabFolder = "Assets/Prefabs/Environment";
         private const string PrefabPath = PrefabFolder + "/RumahKopdes.prefab";
 
-        private const float TargetHouseHeight = 5.4f;
-        private const float MaxFootprint = 13.5f;
-        private static readonly Vector3 RumahPosition = new Vector3(-8f, 0f, 5f);
+        private const float TargetHouseHeight = 4.6f;
+        private const float MaxFootprint = 23.0f;
+        private static readonly Vector3 RumahPosition = new Vector3(-10f, 0f, 7.5f);
 
         [MenuItem("+62 Apocalypse/World Sandbox/7. Buat Prefab RumahKopdes (Collider + Tag)", false, 30)]
         public static void Step1_CreateHousePrefab()
@@ -109,6 +109,25 @@ namespace Apocalypse62.EditorTools
             house.name = "Rumah_Kopdes";
             house.transform.position = RumahPosition;
             house.transform.rotation = Quaternion.Euler(0f, 155f, 0f);
+
+            // Pastikan tidak ada pohon sawit yang bersinggungan dengan Rumah_Kopdes berukuran realistis
+            Transform treeLayout = envRoot.transform.Find("PohonSawit_Layout");
+            if (treeLayout != null)
+            {
+                foreach (Transform tree in treeLayout)
+                {
+                    Vector2 delta = new Vector2(tree.position.x - RumahPosition.x, tree.position.z - RumahPosition.z);
+                    if (delta.magnitude < 13.5f)
+                    {
+                        Vector2 dir = delta.sqrMagnitude > 0.01f ? delta.normalized : Vector2.left;
+                        Vector2 pushed = new Vector2(RumahPosition.x, RumahPosition.z) + dir * 14.5f;
+                        tree.position = new Vector3(
+                            Mathf.Clamp(pushed.x, -44f, 44f),
+                            0f,
+                            Mathf.Clamp(pushed.y, -44f, 44f));
+                    }
+                }
+            }
 
             // Hapus alas penanda Zona_Rumah karena rumah asli sudah dipasang
             GameObject markersRoot = GameObject.Find("World_Markers");

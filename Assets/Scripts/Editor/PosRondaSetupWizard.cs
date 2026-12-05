@@ -17,8 +17,8 @@ namespace Apocalypse62.EditorTools
         private const string PrefabFolder = "Assets/Prefabs/Environment";
         private const string PrefabPath = PrefabFolder + "/PosRonda.prefab";
 
-        private const float TargetHeight = 2.8f;
-        private const float MaxFootprint = 5.4f;
+        private const float TargetHeight = 3.25f;
+        private const float MaxFootprint = 6.2f;
         private static readonly Vector3 PosRondaLocation = new Vector3(8f, 0f, -4f);
 
         [MenuItem("+62 Apocalypse/World Sandbox/11. Buat Prefab PosRonda (Collider + Tag)", false, 50)]
