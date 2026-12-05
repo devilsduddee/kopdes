@@ -499,6 +499,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   gameSceneName: Game
+  storySceneName: StoryIntro
   mainMenuSceneName: MainMenu
 --- !u!4 &842751215
 Transform:
@@ -1322,6 +1323,7 @@ MonoBehaviour:
   sceneFlowManager: {fileID: 842751214}
   startButton: {fileID: 288966636}
   quitButton: {fileID: 1487553409}
+  openStoryBeforeGame: 1
 --- !u!1 &2057268595
 GameObject:
   m_ObjectHideFlags: 0

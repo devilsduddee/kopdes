@@ -7,7 +7,10 @@ EditorBuildSettings:
   m_Scenes:
   - enabled: 1
     path: Assets/Scenes/MainMenu.unity
-    guid: 00000000000000000000000000000000
+    guid: 38a1b4b97669c5642a58650df4c0284d
+  - enabled: 1
+    path: Assets/Scenes/StoryIntro.unity
+    guid: 4768345487d35914b9e7ec9301d09fc9
   - enabled: 1
     path: Assets/Scenes/Game.unity
     guid: 44ab2223a32251845b28fda6b293e625

@@ -13,7 +13,7 @@ namespace Apocalypse62.EditorTools
     /// </summary>
     public static class WorldSetupWizard
     {
-        private const string SandboxScenePath = "Assets/Scenes/Sandbox/TestWorld.unity";
+        private const string SandboxScenePath = "Assets/Scenes/Game.unity";
         private const string EnvArtFolder = "Assets/Art/Environment";
         private const string GroundTexPath = EnvArtFolder + "/Tex_TanahSawit.png";
         private const string GroundMatPath = EnvArtFolder + "/Mat_TanahSawit.mat";

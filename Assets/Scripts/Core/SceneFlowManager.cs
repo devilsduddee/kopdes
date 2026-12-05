@@ -9,6 +9,7 @@ namespace Apocalypse62.Core
     public class SceneFlowManager : MonoBehaviour
     {
         [SerializeField] private string gameSceneName = "Game";
+        [SerializeField] private string storySceneName = "StoryIntro";
         [SerializeField] private string mainMenuSceneName = "MainMenu";
 
         /// <summary>
@@ -18,6 +19,16 @@ namespace Apocalypse62.Core
         {
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
+        }
+
+        /// <summary>
+        /// Memuat scene narasi pengantar sebelum masuk ke arena Game.
+        /// </summary>
+        public void LoadStoryScene()
+        {
+            Time.timeScale = 1f;
+            UnlockCursor();
+            SceneManager.LoadScene(storySceneName);
         }
 
         /// <summary>

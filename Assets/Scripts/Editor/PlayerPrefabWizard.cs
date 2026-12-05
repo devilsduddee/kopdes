@@ -18,7 +18,7 @@ namespace Apocalypse62.EditorTools
         private const string BulletPrefabPath = "Assets/Prefabs/Bullet.prefab";
         private const string BulletMatPath = "Assets/Art/Weapons/Mat_BulletTracer.mat";
         private const string TestPlayerScenePath = "Assets/Scenes/Sandbox/TestPlayer.unity";
-        private const string TestWorldScenePath = "Assets/Scenes/Sandbox/TestWorld.unity";
+        private const string TestWorldScenePath = "Assets/Scenes/Game.unity";
 
         private const float TargetPlayerHeight = 1.82f;
         private static readonly Vector3 SpawnPosNearGubuk = new Vector3(4.5f, 0f, -8.2f);

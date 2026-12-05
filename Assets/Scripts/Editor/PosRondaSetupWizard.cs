@@ -13,7 +13,7 @@ namespace Apocalypse62.EditorTools
     public static class PosRondaSetupWizard
     {
         public const string FbxPath = "Assets/Art/Environment/gubuk.fbx";
-        private const string TestWorldScenePath = "Assets/Scenes/Sandbox/TestWorld.unity";
+        private const string TestWorldScenePath = "Assets/Scenes/Game.unity";
         private const string PrefabFolder = "Assets/Prefabs/Environment";
         private const string PrefabPath = PrefabFolder + "/PosRonda.prefab";
 

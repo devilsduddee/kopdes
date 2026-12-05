@@ -15,7 +15,7 @@ namespace Apocalypse62.EditorTools
     public static class LampPostSetupWizard
     {
         public const string FbxPath = "Assets/Art/Environment/Tiang_Lampu.fbx";
-        private const string TestWorldScenePath = "Assets/Scenes/Sandbox/TestWorld.unity";
+        private const string TestWorldScenePath = "Assets/Scenes/Game.unity";
         private const string PrefabFolder = "Assets/Prefabs/Environment";
         private const string PrefabPath = PrefabFolder + "/TiangLampu.prefab";
 

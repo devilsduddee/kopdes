@@ -18,7 +18,7 @@ namespace Apocalypse62.EditorTools
     {
         public const string MainMenuScenePath = "Assets/Scenes/MainMenu.unity";
         private const string GameScenePath = "Assets/Scenes/Game.unity";
-        private const string TestWorldScenePath = "Assets/Scenes/Sandbox/TestWorld.unity";
+        private const string TestWorldScenePath = "Assets/Scenes/Game.unity";
         private const string FontsFolder = "Assets/Fonts";
 
         private const string RussoPath = FontsFolder + "/RussoOne-Regular.ttf";

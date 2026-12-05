@@ -13,7 +13,7 @@ namespace Apocalypse62.EditorTools
     public static class CameraZoomStepRunner
     {
         private const string ShotPath = "DevLog/34-camera-zoom-inspector.png";
-        private const string TestWorldPath = "Assets/Scenes/Sandbox/TestWorld.unity";
+        private const string TestWorldPath = "Assets/Scenes/Game.unity";
 
         private static int _stage;
         private static double _nextTime;

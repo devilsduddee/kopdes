@@ -12,6 +12,7 @@ namespace Apocalypse62.UI
         [SerializeField] private SceneFlowManager sceneFlowManager;
         [SerializeField] private Button startButton;
         [SerializeField] private Button quitButton;
+        [SerializeField] private bool openStoryBeforeGame = true;
 
         private void Awake()
         {
@@ -42,7 +43,9 @@ namespace Apocalypse62.UI
 
         private void HandleStartClicked()
         {
-            if (sceneFlowManager != null) sceneFlowManager.LoadGameScene();
+            if (sceneFlowManager == null) return;
+            if (openStoryBeforeGame) sceneFlowManager.LoadStoryScene();
+            else sceneFlowManager.LoadGameScene();
         }
 
         private void HandleQuitClicked()

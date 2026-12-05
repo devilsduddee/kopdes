@@ -16,7 +16,7 @@ namespace Apocalypse62.EditorTools
     /// </summary>
     public static class HudSetupWizard
     {
-        private const string TestWorldPath = "Assets/Scenes/Sandbox/TestWorld.unity";
+        private const string TestWorldPath = "Assets/Scenes/Game.unity";
         private const string CanvasName = "Game_HUD_Canvas";
         private const string RussoSdfPath = "Assets/Fonts/RussoOne-Regular SDF.asset";
         private const string ChakraSemiSdfPath = "Assets/Fonts/ChakraPetch-SemiBold SDF.asset";
