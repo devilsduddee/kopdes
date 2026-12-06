@@ -24,6 +24,7 @@ namespace Apocalypse62.Enemy
         [Header("Reward & Tipe Khusus")]
         [SerializeField] private int scoreValue = 100;
         [SerializeField] private bool isExploder;
+        [SerializeField] private bool isInvulnerable;
         [SerializeField] private GameObject prefab;
 
         public string ZombieId => zombieId;
@@ -36,6 +37,7 @@ namespace Apocalypse62.Enemy
         public float AttackHitDelay => attackHitDelay;
         public int ScoreValue => scoreValue;
         public bool IsExploder => isExploder;
+        public bool IsInvulnerable => isInvulnerable;
         public GameObject Prefab => prefab;
 
         /// <summary>
@@ -52,7 +54,8 @@ namespace Apocalypse62.Enemy
             float hitDelay,
             int score,
             bool exploder,
-            GameObject zombiePrefab)
+            GameObject zombiePrefab,
+            bool invulnerable = false)
         {
             zombieId = id;
             displayName = label;
@@ -64,6 +67,7 @@ namespace Apocalypse62.Enemy
             attackHitDelay = hitDelay;
             scoreValue = score;
             isExploder = exploder;
+            isInvulnerable = invulnerable;
             prefab = zombiePrefab;
         }
     }

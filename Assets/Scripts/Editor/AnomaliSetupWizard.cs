@@ -52,9 +52,21 @@ namespace Apocalypse62.EditorTools
             Debug.Log("[+62 Apocalypse] AnomaliPantjoro (1.78m + TabungGas + Exploder) siap.");
         }
 
-        [MenuItem("+62 Apocalypse/Easter Egg Anomali/2. Integrasikan ke Wave 5 & 8 Game.unity", false, 142)]
+        [MenuItem("+62 Apocalypse/Easter Egg Anomali/2. Integrasikan ke Wave 1-10 Game.unity", false, 142)]
         public static void Step2_WireWaveManagerEasterEgg()
         {
+            for (int w = 1; w <= 10; w++)
+            {
+                string wavePath = $"Assets/Data/Waves/Wave_{w:D2}.asset";
+                WaveDataSO wave = AssetDatabase.LoadAssetAtPath<WaveDataSO>(wavePath);
+                if (wave == null) continue;
+                SerializedObject soWave = new SerializedObject(wave);
+                soWave.FindProperty("spawnEasterEgg").boolValue = true;
+                soWave.ApplyModifiedPropertiesWithoutUndo();
+                EditorUtility.SetDirty(wave);
+            }
+            AssetDatabase.SaveAssets();
+
             if (!File.Exists(GameScenePath)) return;
             Scene scene = EditorSceneManager.OpenScene(GameScenePath, OpenSceneMode.Single);
 
@@ -69,7 +81,7 @@ namespace Apocalypse62.EditorTools
             }
 
             EditorSceneManager.SaveScene(scene, GameScenePath);
-            Debug.Log("[+62 Apocalypse] EasterEgg AnomaliPantjoro terhubung ke WaveManager (Wave 5 & 8).");
+            Debug.Log("[+62 Apocalypse] Pure AnomaliPantjoro terhubung ke WaveManager untuk seluruh Wave 1-10.");
         }
 
         private static void ConfigureGasMaterialAndFbx()
@@ -321,8 +333,8 @@ namespace Apocalypse62.EditorTools
                 AssetDatabase.CreateAsset(data, DataPath);
             }
 
-            // FR-06: Lari sangat cepat (6.5), HP 50 (2 tembakan), meledak damage kejutan 1 HP, score +500
-            data.Configure("easter_egg", "Anomali Pantjoro (Peledak)", 50, 6.5f, 1, 2.0f, 1.0f, 0.1f, 500, true, prefab);
+            // FR-06: Pure Anomali - lari sangat cepat (10.0 m/s), kebal tembakan (isInvulnerable), meledak damage 1 HP
+            data.Configure("easter_egg", "Anomali Pantjoro (Pure Anomali)", 50, 10.0f, 1, 2.0f, 1.0f, 0.1f, 0, true, prefab, true);
             EditorUtility.SetDirty(data);
             AssetDatabase.SaveAssets();
             return data;

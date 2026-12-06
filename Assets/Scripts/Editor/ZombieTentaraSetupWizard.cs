@@ -192,7 +192,7 @@ namespace Apocalypse62.EditorTools
                 if (tentaraData != null && tentaraCounts[i] > 0) entries.Add(new WaveEntry { zombieData = tentaraData, count = tentaraCounts[i] });
 
                 float interval = Mathf.Max(0.70f, 1.55f - w * 0.08f);
-                wave.Configure(w, interval, entries, w == 5 || w == 8);
+                wave.Configure(w, interval, entries, true);
                 EditorUtility.SetDirty(wave);
             }
 

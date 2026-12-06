@@ -13,13 +13,14 @@ MonoBehaviour:
   m_Name: Zombie_EasterEgg
   m_EditorClassIdentifier: 
   zombieId: easter_egg
-  displayName: Anomali Pantjoro (Peledak)
+  displayName: Anomali Pantjoro (Pure Anomali)
   maxHP: 50
-  moveSpeed: 6.5
+  moveSpeed: 10
   attackDamage: 1
   attackRange: 2
   attackCooldown: 1
   attackHitDelay: 0.1
-  scoreValue: 500
+  scoreValue: 0
   isExploder: 1
+  isInvulnerable: 1
   prefab: {fileID: 7277524442857969641, guid: 7eab4d3238f08c34994c212e21524b76, type: 3}

@@ -63,6 +63,7 @@ namespace Apocalypse62.Enemy
         private float AttackHitDelay => zombieData != null ? zombieData.AttackHitDelay : fallbackAttackHitDelay;
         private int ScoreValue => zombieData != null ? zombieData.ScoreValue : fallbackScoreValue;
         private bool IsExploder => zombieData != null && zombieData.IsExploder;
+        private bool IsInvulnerable => zombieData != null && zombieData.IsInvulnerable;
 
         private void Awake()
         {
@@ -83,7 +84,7 @@ namespace Apocalypse62.Enemy
             }
 
             _currentHP = MaxHP;
-            if (healthBar != null) healthBar.SetHealth(_currentHP, MaxHP);
+            RefreshHealthBarVisibility();
         }
 
         private void Start()
@@ -98,7 +99,7 @@ namespace Apocalypse62.Enemy
         {
             _waveManager = manager;
             _currentHP = MaxHP;
-            if (healthBar != null) healthBar.SetHealth(_currentHP, MaxHP);
+            RefreshHealthBarVisibility();
             FindPlayerTarget();
         }
 
@@ -170,7 +171,7 @@ namespace Apocalypse62.Enemy
         /// </summary>
         public void TakeDamage(int amount)
         {
-            if (_isDead || amount <= 0) return;
+            if (_isDead || amount <= 0 || IsInvulnerable) return;
 
             _currentHP = Mathf.Max(0, _currentHP - amount);
             if (healthBar != null) healthBar.SetHealth(_currentHP, MaxHP);
@@ -224,10 +225,17 @@ namespace Apocalypse62.Enemy
 
             if (_waveManager != null)
             {
-                _waveManager.HandleZombieDied(ScoreValue);
+                _waveManager.HandleZombieDied(IsInvulnerable ? 0 : ScoreValue);
             }
 
             Destroy(gameObject);
+        }
+
+        private void RefreshHealthBarVisibility()
+        {
+            if (healthBar == null) return;
+            if (IsInvulnerable) healthBar.Hide();
+            else healthBar.SetHealth(_currentHP, MaxHP);
         }
 
         private void Die()

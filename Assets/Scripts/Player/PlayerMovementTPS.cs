@@ -37,6 +37,11 @@ namespace Apocalypse62.Player
         [Header("Animation")]
         [SerializeField] private Animator animator;
 
+        [Header("Audio Lompat")]
+        [SerializeField] private AudioSource jumpAudioSource;
+        [SerializeField] private AudioClip jumpSfxClip;
+        [SerializeField, Range(0f, 1f)] private float jumpSfxVolume = 0.85f;
+
         private Rigidbody _rb;
         private Vector2 _moveInput;
         private float _yaw;
@@ -97,20 +102,35 @@ namespace Apocalypse62.Player
 
             if (_isGrounded && Input.GetKeyDown(KeyCode.Space))
             {
-                _jumpRequested = true;
-                _jumpGraceTimer = 0.22f;
-                _isGrounded = false;
-                if (animator != null)
-                {
-                    animator.SetBool(IsGroundedHash, false);
-                    animator.SetTrigger(JumpHash);
-                }
+                TriggerJump();
             }
 
             if (animator != null)
             {
                 animator.SetBool(IsMovingHash, _moveInput.sqrMagnitude > 0.01f);
                 animator.SetBool(IsGroundedHash, _isGrounded);
+            }
+        }
+
+        /// <summary>
+        /// Memicu lompatan Player beserta animasi dan suara lompat.
+        /// </summary>
+        public void TriggerJump()
+        {
+            if (!_canMove) return;
+            _jumpRequested = true;
+            _jumpGraceTimer = 0.22f;
+            _isGrounded = false;
+
+            if (jumpAudioSource != null && jumpSfxClip != null)
+            {
+                jumpAudioSource.PlayOneShot(jumpSfxClip, jumpSfxVolume);
+            }
+
+            if (animator != null)
+            {
+                animator.SetBool(IsGroundedHash, false);
+                animator.SetTrigger(JumpHash);
             }
         }
 

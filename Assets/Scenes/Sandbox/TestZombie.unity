@@ -214,7 +214,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &1035109769
+--- !u!1001 &1235865264
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -265,63 +265,6 @@ PrefabInstance:
     - target: {fileID: 7277524442857969641, guid: 7eab4d3238f08c34994c212e21524b76, type: 3}
       propertyPath: m_Name
       value: Preview_Anomali_Side
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 7eab4d3238f08c34994c212e21524b76, type: 3}
---- !u!1001 &1097644665
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 697387475837368707, guid: 7eab4d3238f08c34994c212e21524b76, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -0.7
-      objectReference: {fileID: 0}
-    - target: {fileID: 697387475837368707, guid: 7eab4d3238f08c34994c212e21524b76, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 697387475837368707, guid: 7eab4d3238f08c34994c212e21524b76, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 697387475837368707, guid: 7eab4d3238f08c34994c212e21524b76, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.9848078
-      objectReference: {fileID: 0}
-    - target: {fileID: 697387475837368707, guid: 7eab4d3238f08c34994c212e21524b76, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 697387475837368707, guid: 7eab4d3238f08c34994c212e21524b76, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0.1736482
-      objectReference: {fileID: 0}
-    - target: {fileID: 697387475837368707, guid: 7eab4d3238f08c34994c212e21524b76, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 697387475837368707, guid: 7eab4d3238f08c34994c212e21524b76, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 697387475837368707, guid: 7eab4d3238f08c34994c212e21524b76, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 697387475837368707, guid: 7eab4d3238f08c34994c212e21524b76, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7277524442857969641, guid: 7eab4d3238f08c34994c212e21524b76, type: 3}
-      propertyPath: m_Name
-      value: Preview_Anomali_RunGas
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -527,6 +470,63 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &2049542858
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 697387475837368707, guid: 7eab4d3238f08c34994c212e21524b76, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.7
+      objectReference: {fileID: 0}
+    - target: {fileID: 697387475837368707, guid: 7eab4d3238f08c34994c212e21524b76, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 697387475837368707, guid: 7eab4d3238f08c34994c212e21524b76, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 697387475837368707, guid: 7eab4d3238f08c34994c212e21524b76, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.9848078
+      objectReference: {fileID: 0}
+    - target: {fileID: 697387475837368707, guid: 7eab4d3238f08c34994c212e21524b76, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 697387475837368707, guid: 7eab4d3238f08c34994c212e21524b76, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.1736482
+      objectReference: {fileID: 0}
+    - target: {fileID: 697387475837368707, guid: 7eab4d3238f08c34994c212e21524b76, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 697387475837368707, guid: 7eab4d3238f08c34994c212e21524b76, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 697387475837368707, guid: 7eab4d3238f08c34994c212e21524b76, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 697387475837368707, guid: 7eab4d3238f08c34994c212e21524b76, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7277524442857969641, guid: 7eab4d3238f08c34994c212e21524b76, type: 3}
+      propertyPath: m_Name
+      value: Preview_Anomali_RunGas
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 7eab4d3238f08c34994c212e21524b76, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -534,5 +534,5 @@ SceneRoots:
   - {fileID: 753623712}
   - {fileID: 1451174168}
   - {fileID: 1643047834}
-  - {fileID: 1097644665}
-  - {fileID: 1035109769}
+  - {fileID: 2049542858}
+  - {fileID: 1235865264}

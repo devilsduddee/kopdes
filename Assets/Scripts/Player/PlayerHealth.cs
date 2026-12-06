@@ -14,6 +14,11 @@ namespace Apocalypse62.Player
         [SerializeField] private MonoBehaviour waveManagerRef;
         [SerializeField] private MonoBehaviour hudControllerRef;
 
+        [Header("Audio Hit")]
+        [SerializeField] private AudioSource hitAudioSource;
+        [SerializeField] private AudioClip hitSfxClip;
+        [SerializeField, Range(0f, 1f)] private float hitSfxVolume = 0.90f;
+
         public event Action<int, int> OnHealthChanged;
 
         private PlayerMovementTPS _movement;
@@ -41,6 +46,11 @@ namespace Apocalypse62.Player
         public void TakeDamage(int amount)
         {
             if (_isDead || amount <= 0) return;
+
+            if (hitAudioSource != null && hitSfxClip != null)
+            {
+                hitAudioSource.PlayOneShot(hitSfxClip, hitSfxVolume);
+            }
 
             currentHP = Mathf.Max(0, currentHP - amount);
             NotifyHud();

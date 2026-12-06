@@ -21,4 +21,4 @@ MonoBehaviour:
     count: 9
   - zombieData: {fileID: 11400000, guid: f656af72646b44846951266496b8e67d, type: 2}
     count: 6
-  spawnEasterEgg: 0
+  spawnEasterEgg: 1
