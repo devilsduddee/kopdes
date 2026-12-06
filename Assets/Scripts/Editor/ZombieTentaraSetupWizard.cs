@@ -143,8 +143,8 @@ namespace Apocalypse62.EditorTools
                 AssetDatabase.CreateAsset(data, TentaraDataPath);
             }
 
-            // Sesuai docs/04-prd.md & docs/06-spec.md: HP 125 (5 hit), Speed 2.3 (lambat), Damage 20 (besar), Score 250
-            data.Configure("tentara", "Zombie Tentara", 125, 2.3f, 20, 1.95f, 1.60f, 0.48f, 250, false, prefab);
+            // Sesuai FR-05 PRD (kalibrasi playtest §8): HP paling tebal (250 = 10 hit), Speed 2.3 (lambat), Damage 20 (besar), Score 250
+            data.Configure("tentara", "Zombie Tentara", 250, 2.3f, 20, 1.95f, 1.60f, 0.48f, 250, false, prefab);
             EditorUtility.SetDirty(data);
             AssetDatabase.SaveAssets();
             return data;

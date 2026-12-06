@@ -177,7 +177,7 @@ namespace Apocalypse62.EditorTools
             data.Configure(
                 "petani",
                 "Zombie Petani",
-                50,
+                125,
                 3.2f,
                 10,
                 1.85f,

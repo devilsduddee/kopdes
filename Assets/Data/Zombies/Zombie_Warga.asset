@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   zombieId: warga
   displayName: Zombie Warga
-  maxHP: 25
+  maxHP: 75
   moveSpeed: 4.5
   attackDamage: 8
   attackRange: 1.8

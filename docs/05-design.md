@@ -94,7 +94,7 @@ Agar tetap *blocky simple* namun terlihat apokaliptik dan **100% lolos auto-rigg
 | **Zombie 1: Petani Sawit** | Korban pertama mutasi sawit | Kulit hijau keabuan dengan noda getah mutasi di lengan/dada, kaos petani robek + celana kerja gelap + **topi caping / topi sawit *blocky*** | **Egrek** (galah panjang melengkung di ujungnya — siluet paling tinggi/unik) |
 | **Zombie 2: Warga Sekitar** | Cepat, lincah, panik | Kulit pucat kusam, baju warga harian berantakan (misal kaos oblong sobek / sarung atau celana pendek kotor), postur sedikit lebih ramping | **Pisau Dapur** *blocky* mengilap kusam/bercak merah |
 | **Zombie 3: Tentara Terinfeksi** | Berat, keras, berbahaya | Seragam loreng gelap terbakar/sobek, memakai **armor bahu, pelat dada tebal, & helm baja gelap** (tampak jauh lebih gemuk/berkotak dari yang lain) | **Baton Stick** hitam polisi/militer |
-| **Easter Egg: Pelari Peledak** | Kejutan cepat & komedi +62 | `[USULAN VISUAL]` Sosok warga/zombie berwarna mencolok atau **menggendong/memeluk Tabung Gas Melon 3kg hijau / petasan besar di dada** `[ASUMSI]` supaya langsung ketahuan lucu & mau meledak saat lari kencang | **Ledakan Diri** (partikel api/asap + hilang, damage kecil ke player) |
+| **Easter Egg: Anomali Pantjoro (Pelari Peledak)** | Kejutan cepat & komedi +62 (jarang, Wave 5 & 8) | Sosok anomal bertubuh hijau terang dengan kepala merah polos yang **menggendong/memeluk Tabung Gas Melon 3kg hijau berlabel di dada** dan berlari sangat cepat ke arah player | **Ledakan Tabung Gas** (partikel api/asap + hilang, **damage kejutan `1 HP`**) |
 
 > `[PERTANYAAN]` Apakah usulan tampilan Easter Egg membawa tabung gas 3kg / petasan cocok dengan selera tim, atau tim design sudah punya ide bentuk kostum rahasia sendiri?
 

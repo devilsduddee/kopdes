@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ce008475b7d827e43ad2cec2ab766db0, type: 3}
+  m_Name: Zombie_EasterEgg
+  m_EditorClassIdentifier: 
+  zombieId: easter_egg
+  displayName: Anomali Pantjoro (Peledak)
+  maxHP: 50
+  moveSpeed: 6.5
+  attackDamage: 1
+  attackRange: 2
+  attackCooldown: 1
+  attackHitDelay: 0.1
+  scoreValue: 500
+  isExploder: 1
+  prefab: {fileID: 7277524442857969641, guid: 7eab4d3238f08c34994c212e21524b76, type: 3}

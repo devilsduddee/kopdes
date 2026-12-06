@@ -19,9 +19,10 @@ namespace Apocalypse62.Core
         [SerializeField] private float waveStartDelay = 1.6f;
         [SerializeField] private int maxWave = 10;
 
-        [Header("Fallback Zombie (jika slot entry kosong)")]
+        [Header("Fallback & Easter Egg")]
         [SerializeField] private GameObject fallbackZombiePrefab;
         [SerializeField] private ZombieDataSO fallbackZombieData;
+        [SerializeField] private ZombieDataSO easterEggData;
 
         [Header("Referensi Scene")]
         [SerializeField] private PlayerHealth playerHealth;
@@ -192,6 +193,11 @@ namespace Apocalypse62.Core
                         list.Add(resolvedData);
                     }
                 }
+            }
+
+            if (data != null && data.SpawnEasterEgg && easterEggData != null)
+            {
+                list.Add(easterEggData);
             }
 
             if (list.Count == 0 && fallbackZombiePrefab != null)

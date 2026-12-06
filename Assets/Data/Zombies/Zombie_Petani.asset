@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   zombieId: petani
   displayName: Zombie Petani
-  maxHP: 50
+  maxHP: 125
   moveSpeed: 3.2
   attackDamage: 10
   attackRange: 1.85

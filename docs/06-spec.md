@@ -242,16 +242,16 @@ erDiagram
     }
 ```
 
-### Rincian Field Konfigurasi (`[ASUMSI]` Nilai Awal untuk Kalibrasi Playtest)
-1. **`ZombieDataSO` (4 aset data: Petani, Warga, Tentara Armor, Easter Egg):**
+### Rincian Field Konfigurasi (Terkalibrasi Playtest Unity)
+1. **`ZombieDataSO` (4 aset data: Petani, Warga, Tentara Armor, Anomali Pantjoro):**
    - `zombieId`: `"petani" | "warga" | "tentara" | "easter_egg"`
-   - `maxHP`: Petani `50`, Warga `25`, Tentara Armor `125`, Easter Egg `25` `[ASUMSI]`
-   - `moveSpeed`: Petani `3.2`, Warga `4.5`, Tentara Armor `2.3`, Easter Egg `6.5` `[ASUMSI]`
-   - `attackDamage`: Petani `10`, Warga `8`, Tentara Armor `20`, Easter Egg `5` *(damage kecil)* `[ASUMSI]`
-   - `attackRange` & `attackCooldown`: jarak serang melee (misal `1.6m`) dan jeda pukul (`1.2s`); khusus `isExploder = true` langsung meledak & hancur saat jarak `<= 1.8m`.
-   - `scoreValue`: Petani `100`, Warga `100`, Tentara Armor `250`, Easter Egg `500` `[ASUMSI]`
+   - `maxHP`: Petani `125`, Warga `75`, Tentara Armor `250`, Anomali Pantjoro `50`
+   - `moveSpeed`: Petani `3.2`, Warga `4.5`, Tentara Armor `2.3`, Anomali Pantjoro `6.5`
+   - `attackDamage`: Petani `10`, Warga `8`, Tentara Armor `20`, Anomali Pantjoro **`1`** *(efek kejut, muncul jarang)*
+   - `attackRange` & `attackCooldown`: jarak serang melee (misal `1.8m–1.95m`) dan jeda pukul (`1.4s–1.75s`); khusus `isExploder = true` (Anomali Pantjoro) langsung meledak & hancur saat jarak `<= 2.0m`.
+   - `scoreValue`: Petani `100`, Warga `100`, Tentara Armor `250`, Anomali Pantjoro `500`
 2. **`WaveDataSO` (Daftar 10 Wave: Wave 1–10):**
-   - Menyimpan daftar `(ZombieDataSO, count)`, `spawnInterval` (detik antar spawn), dan apakah memunculkan Easter Egg (misal `true` pada Wave 5 & Wave 8 `[ASUMSI]`).
+   - Menyimpan daftar `(ZombieDataSO, count)`, `spawnInterval` (detik antar spawn), dan apakah memunculkan Easter Egg Anomali Pantjoro (`true` pada **Wave 5 & Wave 8** saja agar langka/bikin kaget).
 
 ---
 
@@ -398,7 +398,7 @@ File dokumentasi `.md` dari workspace PM diletakkan di folder `docs/` pada **roo
 | **Kursor terkunci saat `Game Over` / `Victory`** | Saat masuk `Game Over` atau `Victory`, `Cursor.lockState = CursorLockMode.None` dan `Cursor.visible = true` dipanggil wajib. | User dapat langsung mengklik tombol `ULANG` / `MENU`. |
 | **Peluru sangat cepat menembus zombie (*Tunneling*)** | Gunakan `Collision Detection: Continuous` pada `Rigidbody` peluru, atau panjang *hitbox* peluru yang memadai + cek `Time.timeScale`. | Tidak ada tembakan jarak dekat yang gagal kena zombie. |
 | **Zombie membunuh diri ganda / Wave Softlock** | Gunakan flag `bool isDead` pada `ZombieController` agar `HandleZombieDied` hanya dipanggil 1x. Pastikan spawn point berada *di dalam* pagar pembatas arena (`Collider`). | Jumlah zombie hidup selalu akurat mencapai `0` saat semua mati. |
-| **Easter Egg meledak membunuh Player sekaligus** | Karena damage Easter Egg diset kecil (misal `5`), player hanya mati jika HP memang sudah `<= 5`. Easter Egg tetap langsung `Destroy` setelah meledak agar tidak meledak 2x. | Partikel ledakan tampil, HP berkurang kecil, game lanjut normal. |
+| **Easter Egg meledak membunuh Player sekaligus** | Karena damage Easter Egg diset sangat kecil (**`1` HP** khusus kejutan), player hanya mati jika HP memang `1`. Anomali Pantjoro tetap langsung `Destroy` setelah meledak agar tidak meledak 2x. | Partikel ledakan api/asap tampil, HP berkurang `1`, game lanjut normal. |
 | **Karakter terguling karena `Rigidbody` collision** | Aktifkan `Freeze Rotation X & Z` pada komponen `Rigidbody` Player dan semua Zombie. | Karakter selalu berdiri tegak meski menabrak pohon/zombie lain. |
 | **Kamera TPS terhalang pohon sawit** | Gunakan *SphereCast / Linecast* dari kepala Player ke posisi ideal kamera TPS; jika mengenai `Collider` lingkungan, majukan kamera sementara ke titik tabrak. | Karakter Tentara tetap terlihat jelas saat membelakangi pohon/pagar. |
 | **Pemain menekan tombol Tembak berkali-kali cepat** | Terapkan *fire rate cooldown* (misal `0.2s–0.3s` per tembakan) agar tidak membanjiri objek peluru. | Tembakan terasa teratur & performa tetap stabil. |

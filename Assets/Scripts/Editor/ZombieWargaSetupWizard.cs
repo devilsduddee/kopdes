@@ -128,7 +128,7 @@ namespace Apocalypse62.EditorTools
                 AssetDatabase.CreateAsset(data, WargaDataPath);
             }
 
-            data.Configure("warga", "Zombie Warga", 25, 4.5f, 8, 1.80f, 1.40f, 0.48f, 100, false, prefab);
+            data.Configure("warga", "Zombie Warga", 75, 4.5f, 8, 1.80f, 1.40f, 0.48f, 100, false, prefab);
             EditorUtility.SetDirty(data);
             AssetDatabase.SaveAssets();
             return data;

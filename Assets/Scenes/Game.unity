@@ -515,6 +515,7 @@ MonoBehaviour:
   maxWave: 10
   fallbackZombiePrefab: {fileID: 4601922018426647107, guid: 6d0404994dfd7ac41b127f614ccb5798, type: 3}
   fallbackZombieData: {fileID: 11400000, guid: 58c8d86096b9c274eb236f702282d961, type: 2}
+  easterEggData: {fileID: 11400000, guid: 4f2e858672bbbe04b8219d7ee94a77fd, type: 2}
   playerHealth: {fileID: 1109285460}
   playerMovement: {fileID: 1109285459}
   playerCombat: {fileID: 1762314665}

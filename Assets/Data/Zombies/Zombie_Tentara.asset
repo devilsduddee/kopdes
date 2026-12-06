@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   zombieId: tentara
   displayName: Zombie Tentara
-  maxHP: 125
+  maxHP: 250
   moveSpeed: 2.3
   attackDamage: 20
   attackRange: 1.95

@@ -16,6 +16,7 @@ namespace Apocalypse62.Enemy
         [Header("Data & Referensi")]
         [SerializeField] private ZombieDataSO zombieData;
         [SerializeField] private Animator animator;
+        [SerializeField] private ZombieHealthBar healthBar;
 
         [Header("Fallback Tuning (jika ZombieDataSO kosong)")]
         [SerializeField] private int fallbackMaxHP = 50;
@@ -53,6 +54,8 @@ namespace Apocalypse62.Enemy
         private bool _isDead;
         private bool _isMovingState;
 
+        public int CurrentHP => _currentHP;
+        public int MaxHP => zombieData != null ? zombieData.MaxHP : fallbackMaxHP;
         private float MoveSpeed => zombieData != null ? zombieData.MoveSpeed : fallbackMoveSpeed;
         private int AttackDamage => zombieData != null ? zombieData.AttackDamage : fallbackAttackDamage;
         private float AttackRange => zombieData != null ? zombieData.AttackRange : fallbackAttackRange;
@@ -69,6 +72,7 @@ namespace Apocalypse62.Enemy
 
             _collider = GetComponent<CapsuleCollider>();
             if (animator == null) animator = GetComponentInChildren<Animator>();
+            if (healthBar == null) healthBar = GetComponentInChildren<ZombieHealthBar>(true);
 
             _renderers = GetComponentsInChildren<Renderer>(true);
             _flashBlock = new MaterialPropertyBlock();
@@ -78,7 +82,8 @@ namespace Apocalypse62.Enemy
                 gameObject.tag = "Zombie";
             }
 
-            _currentHP = zombieData != null ? zombieData.MaxHP : fallbackMaxHP;
+            _currentHP = MaxHP;
+            if (healthBar != null) healthBar.SetHealth(_currentHP, MaxHP);
         }
 
         private void Start()
@@ -92,7 +97,8 @@ namespace Apocalypse62.Enemy
         public void Initialize(WaveManager manager)
         {
             _waveManager = manager;
-            _currentHP = zombieData != null ? zombieData.MaxHP : fallbackMaxHP;
+            _currentHP = MaxHP;
+            if (healthBar != null) healthBar.SetHealth(_currentHP, MaxHP);
             FindPlayerTarget();
         }
 
@@ -166,7 +172,8 @@ namespace Apocalypse62.Enemy
         {
             if (_isDead || amount <= 0) return;
 
-            _currentHP -= amount;
+            _currentHP = Mathf.Max(0, _currentHP - amount);
+            if (healthBar != null) healthBar.SetHealth(_currentHP, MaxHP);
             StartCoroutine(HitFlashRoutine());
 
             if (_currentHP <= 0)
@@ -207,6 +214,9 @@ namespace Apocalypse62.Enemy
             if (_isDead) return;
             _isDead = true;
 
+            if (healthBar != null) healthBar.Hide();
+            ExplosionEffectUtility.Spawn(transform.position + Vector3.up * 1.0f);
+
             if (_playerHealth != null && _playerHealth.CurrentHP > 0)
             {
                 _playerHealth.TakeDamage(AttackDamage);
@@ -229,6 +239,7 @@ namespace Apocalypse62.Enemy
             ApplyFlashColor(Color.white);
             StopHorizontalMovement();
             SetMovingAnim(false);
+            if (healthBar != null) healthBar.Hide();
 
             if (animator != null)
             {

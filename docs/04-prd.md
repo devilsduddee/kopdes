@@ -97,12 +97,12 @@ Semua zombie MUST memiliki `Collider` dan bergerak mengejar/menyerang player ket
 - Ketiga jenis zombie dapat dibedakan secara visual (tekstur/armor/senjata di tangan) dan perilaku (Zombie Tentara butuh tembakan lebih banyak dibanding Petani & Warga; Zombie Warga bergerak lebih cepat).
 - Setiap zombie yang HP-nya mencapai `<= 0` dihancurkan/dinonaktifkan dari arena dan menambah Score player.
 
-### FR-06 — Satu Easter Egg Rahasia (Pelari Cepat Peledak)
-**Requirement:** Sistem MUST menyertakan 1 karakter Easter Egg rahasia yang bergerak mengejar player dengan kecepatan lebih tinggi daripada 3 jenis zombie reguler, lalu meledakkan diri ketika mencapai jarak dekat/kontak dengan player. Ledakan MUST menghilangkan karakter Easter Egg tersebut dan memberikan damage yang kecil ke player (tidak mematikan secara instan selama HP player tidak kritis).  
+### FR-06 — Satu Easter Egg Rahasia: Anomali Pantjoro (Pelari Cepat Peledak)
+**Requirement:** Sistem MUST menyertakan 1 karakter Easter Egg rahasia (**Anomali Pantjoro** membawa **Tabung Gas Melon 3kg**) yang muncul jarang (sekadar untuk bikin kaget), bergerak mengejar player dengan kecepatan jauh lebih tinggi daripada 3 jenis zombie reguler, lalu meledakkan diri ketika mencapai jarak dekat/kontak dengan player. Ledakan MUST menghilangkan karakter tersebut dan memberikan damage sangat kecil (**1 HP**, sekadar efek kejut agar tidak mengganggu balancing utama).  
 **Related User Story:** US-04  
 **Acceptance Criteria:**
-- `[ASUMSI]` Easter Egg muncul minimal 1 kali secara otomatis sebagai kejutan pada wave menengah/akhir (misal Wave 5 dan/atau Wave 8; dapat diubah ke pemicu objek jika disepakati pada Gate 2).
-- Saat mendekati player, Easter Egg meledak dan langsung hilang dari arena, mengurangi HP player dalam jumlah kecil (jauh lebih kecil dibanding serangan Zombie Tentara).
+- Easter Egg muncul jarang sebagai kejutan (1x di **Wave 5** dan 1x di **Wave 8**).
+- Saat mendekati player, Anomali Pantjoro meledak dengan partikel api/asap, langsung hilang dari arena, dan hanya mengurangi **1 HP** player (efek kejut).
 
 ### FR-07 — Sistem Wave 1–10 & Kondisi Menang (Tamat)
 **Requirement:** Sistem MUST memunculkan zombie secara bertahap dari Wave 1 hingga Wave 10. Jumlah total zombie per wave MUST meningkat seiring bertambahnya nomor wave (dan memperkenalkan variasi jenis zombie secara progresif). Wave berikutnya MUST hanya dimulai setelah seluruh zombie pada wave aktif berhasil dibunuh, disertai pemulihan penuh HP player (`FR-04`). Setelah seluruh zombie pada Wave 10 dikalahkan, sistem MUST memicu status `Victory / Tamat`.  
@@ -183,17 +183,17 @@ Semua zombie MUST memiliki `Collider` dan bergerak mengejar/menyerang player ket
 | 5 | `SceneManager` minimal 2 scene | `FR-01` (`MainMenu` & `Game`) |
 | 6 | Minimal 2 animasi + `Animator` (sendiri / Mixamo) | `FR-09` (Mixamo via `Animator`) |
 
-### B. Draf Parameter Awal Entitas & Wave (`[ASUMSI]` — Wajib Dikalibrasi Saat Playtest)
+### B. Parameter Entitas & Wave (Hasil Kalibrasi Playtest Unity)
 
 | Entitas | Peran / Senjata | Kecepatan | HP Awal | Damage | Score |
 |---|---|---|---|---|---|
-| **Player (Tentara)** | Senjata Api Awal | Sedang | `100` | `25` / tembakan | - |
-| **Zombie Petani** | Egrek | Sedang | `50` (2 hit) | `10` | `+100` |
-| **Zombie Warga** | Pisau Dapur | Cepat | `25` (1 hit) | `8` | `+100` |
-| **Zombie Tentara** | Armor + Baton Stick | Lambat | `125` (5 hit) | `20` | `+250` |
-| **Easter Egg** | Lari Sangat Cepat + Meledak | Sangat Cepat | `25` (1 hit) | `5` (damage kecil) | `+500` |
+| **Player (Tentara)** | Senjata Api Awal | Sedang (`6.2`) | `100` | `25` / tembakan | - |
+| **Zombie Petani** | Egrek | Sedang (`3.2`) | `125` (5 hit) | `10` | `+100` |
+| **Zombie Warga** | Dodos Sawit | Cepat (`4.5`) | `75` (3 hit) | `8` | `+100` |
+| **Zombie Tentara** | Armor + Riot Shield + Baton Stick | Lambat (`2.3`) | `250` (10 hit) | `20` | `+250` |
+| **Anomali Pantjoro *(Easter Egg)*** | Tabung Gas Melon 3kg (Peledak Kejut) | Sangat Cepat (`6.5`) | `50` (2 hit) | **`1`** *(kejutan/bikin kaget)* | `+500` |
 
-> **Catatan Progresi Wave 1–10 `[ASUMSI]`:** Wave 1–2 didominasi Zombie Petani & Warga dalam jumlah kecil (misal 4–6 zombie) agar mudah diuji; Zombie Tentara Berarmor mulai muncul di Wave 3 ke atas; jumlah meningkat bertahap hingga Wave 10 (~20–25 zombie campuran).
+> **Catatan Progresi Wave 1–10:** Wave 1–2 didominasi Zombie Petani & Warga dalam jumlah kecil (`5–6` zombie) agar mudah diuji; Zombie Tentara Berarmor mulai muncul di Wave 3 ke atas; Anomali Pantjoro muncul jarang 1x di **Wave 5 & Wave 8** untuk kejutan; jumlah meningkat bertahap hingga Wave 10 (`24` zombie campuran).
 
 ---
 
@@ -203,3 +203,4 @@ Semua zombie MUST memiliki `Collider` dan bergerak mengejar/menyerang player ket
 | 1.0 | 2026-12-04 | Rilis draf awal PRD | Hasil Tahap 3 (Define) |
 | 1.1 | 2026-12-04 | Tambah aturan **HP player di-reset penuh setiap naik wave** pada `FR-04` dan `FR-07` | Request Lead PM agar tingkat kesulitan tetap ramah saat bermain & demo hingga Wave 10 |
 | 1.2 | 2026-12-04 | Lengkapi alur lore penyebab mutasi pada `FR-01` (**pupuk pemerintah terkontaminasi Zat Zombix untuk menekan biaya produksi**) | Permintaan Lead PM untuk memperjelas latar cerita "+62 Apocalypse" |
+| 1.3 | 2026-12-06 | Kalibrasi HP zombie & penguncian karakteristik Easter Egg **Anomali Pantjoro** (`Damage = 1` kejutan, muncul 1x di Wave 5 & 8) serta senjata Dodos/Riot Shield | Hasil playtest di Unity bersama Lead PM |
