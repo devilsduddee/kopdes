@@ -10,13 +10,14 @@ using UnityEngine.SceneManagement;
 namespace Apocalypse62.EditorTools
 {
     /// <summary>
-    /// Memverifikasi & memperbaiki ikatan Animator Player serta seluruh Zombie di Game.unity
-    /// pada Play Mode setelah pull, lalu mengambil screenshot bukti ke DevLog/.
+    /// Memverifikasi penggantian klip Run_NoAim ke Player_RunBasic dan fungsi Pause Menu (Esc)
+    /// di Play Mode Game.unity beserta capture screenshot DevLog/.
     /// </summary>
     [InitializeOnLoad]
     public static class AnimVerifyStepRunner
     {
-        private const string VerifyShotPath = "DevLog/106-anim-verify-playtest.png";
+        private const string RunShotPath = "DevLog/107-run-basic-playtest.png";
+        private const string PauseShotPath = "DevLog/108-pause-menu-playtest.png";
         private const string GameScenePath = "Assets/Scenes/Game.unity";
 
         private static int _stage;
@@ -26,7 +27,7 @@ namespace Apocalypse62.EditorTools
 
         static AnimVerifyStepRunner()
         {
-            if (File.Exists(VerifyShotPath)) return;
+            if (File.Exists(PauseShotPath)) return;
 
             if (EditorApplication.isPlayingOrWillChangePlaymode || Application.isPlaying)
             {
@@ -88,39 +89,52 @@ namespace Apocalypse62.EditorTools
                 return;
             }
             if (!Application.isPlaying) return;
-            if (Time.timeSinceLevelLoad < 2.2f) return;
+            if (Time.timeSinceLevelLoad < 2.0f) return;
             if (EditorApplication.timeSinceStartup < _nextTime) return;
 
             PlayerMovementTPS move = Object.FindObjectOfType<PlayerMovementTPS>();
-            PlayerCombat combat = Object.FindObjectOfType<PlayerCombat>();
-            if (move == null || combat == null) return;
+            HUDController hud = Object.FindObjectOfType<HUDController>();
+            if (move == null || hud == null) return;
 
             Animator pAnim = move.GetComponentInChildren<Animator>(true);
             if (_playStage == 0)
             {
-                string ctrlName = pAnim != null && pAnim.runtimeAnimatorController != null ? pAnim.runtimeAnimatorController.name : "NULL";
-                string avatarName = pAnim != null && pAnim.avatar != null ? pAnim.avatar.name : "NULL";
-                Debug.Log($"[+62 Apocalypse] AnimVerify Pre -> Ctrl={ctrlName}, Avatar={avatarName}, Init={pAnim != null && pAnim.isInitialized}, Human={pAnim != null && pAnim.isHuman}, Active={pAnim != null && pAnim.gameObject.activeInHierarchy}");
-
-                combat.TryFireShot();
+                move.enabled = false;
+                if (pAnim != null)
+                {
+                    pAnim.SetBool("isGrounded", true);
+                    pAnim.SetBool("isFiring", false);
+                    pAnim.SetBool("isAiming", false);
+                    pAnim.SetBool("isMoving", true);
+                }
                 _playStage = 1;
-                _nextTime = EditorApplication.timeSinceStartup + 0.25;
+                _nextTime = EditorApplication.timeSinceStartup + 0.35;
                 return;
             }
 
             if (_playStage == 1)
             {
-                string pClip = GetClipName(pAnim);
-                ZombieController[] zombies = Object.FindObjectsOfType<ZombieController>();
-                string zInfo = "";
-                foreach (ZombieController z in zombies)
-                {
-                    Animator za = z.GetComponentInChildren<Animator>(true);
-                    string zc = za != null && za.runtimeAnimatorController != null ? za.runtimeAnimatorController.name : "NULL";
-                    zInfo += $"{z.name}(Ctrl={zc},Init={za != null && za.isInitialized},Clip={GetClipName(za)}); ";
-                }
-                Debug.Log($"[+62 Apocalypse] AnimVerify Live -> PlayerClip={pClip}, Zombies=[{zInfo}]");
-                DevLogCaptureHelper.CaptureStep(VerifyShotPath, true, false);
+                string runClip = GetClipName(pAnim);
+                bool inRunNoAim = pAnim != null && pAnim.GetCurrentAnimatorStateInfo(0).IsName("Run_NoAim");
+                Debug.Log($"[+62 Apocalypse] RunVerify -> StateIsRunNoAim={inRunNoAim}, Clip={runClip}");
+                DevLogCaptureHelper.CaptureStep(RunShotPath, true, false);
+
+                hud.TogglePause();
+                _playStage = 2;
+                _nextTime = EditorApplication.timeSinceStartup + 0.25;
+                return;
+            }
+
+            if (_playStage == 2)
+            {
+                GameObject pausePanel = GameObject.Find("Panel_Pause");
+                bool pausedOk = Time.timeScale == 0f && Cursor.visible && Cursor.lockState == CursorLockMode.None && pausePanel != null;
+                Debug.Log($"[+62 Apocalypse] PauseVerify -> PausedOk={pausedOk}, TimeScale={Time.timeScale}, CursorVisible={Cursor.visible}, Lock={Cursor.lockState}");
+                DevLogCaptureHelper.CaptureStep(PauseShotPath, true, false);
+
+                hud.ResumeGame();
+                move.enabled = true;
+                Debug.Log($"[+62 Apocalypse] ResumeVerify -> TimeScale={Time.timeScale}, Lock={Cursor.lockState}");
                 _running = false;
                 EditorApplication.update -= TickPlayMode;
                 EditorApplication.isPlaying = false;

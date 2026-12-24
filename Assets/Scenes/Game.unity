@@ -7147,6 +7147,10 @@ PrefabInstance:
       propertyPath: cameraTransform
       value: 
       objectReference: {fileID: 1768361382}
+    - target: {fileID: 2681345012798661380, guid: 98b988d27772b5f4eaf0b21c6b5b5fe3, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 83d134ec56d09c44bacb2a74e3315ba9, type: 2}
     - target: {fileID: 5298073274379031576, guid: 98b988d27772b5f4eaf0b21c6b5b5fe3, type: 3}
       propertyPath: waveManagerRef
       value: 

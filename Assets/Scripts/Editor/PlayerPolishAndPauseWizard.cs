@@ -80,7 +80,7 @@ namespace Apocalypse62.EditorTools
             stShootIdle.motion = idleFireClip;
 
             AnimatorState stRunNoAim = sm.AddState("Run_NoAim", new Vector3(280f, 220f, 0f));
-            stRunNoAim.motion = runNoAimClip;
+            stRunNoAim.motion = runBasicClip;
 
             AnimatorState stRunBasic = sm.AddState("Run", new Vector3(580f, 220f, 0f));
             stRunBasic.motion = runBasicClip;
