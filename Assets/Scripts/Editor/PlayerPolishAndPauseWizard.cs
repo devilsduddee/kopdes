@@ -150,8 +150,23 @@ namespace Apocalypse62.EditorTools
 
             EditorUtility.SetDirty(ctrl);
             AssetDatabase.SaveAssets();
-            Selection.activeObject = ctrl;
-            Debug.Log("[+62 Apocalypse] PlayerAnimator.controller diperbarui dengan 6 klip (Idle, IdleFiring, JumpAim, RunAim, RunBasic, RunNoAim).");
+            AssetDatabase.ImportAsset(ControllerPath, ImportAssetOptions.ForceSynchronousImport);
+
+            RuntimeAnimatorController boundCtrl = AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>(ControllerPath);
+            Avatar masterAvatar = AssetDatabase.LoadAssetAtPath<Avatar>(IdleFbx);
+            GameObject prefabRoot = PrefabUtility.LoadPrefabContents("Assets/Prefabs/Player.prefab");
+            Animator prefabAnim = prefabRoot != null ? prefabRoot.GetComponentInChildren<Animator>(true) : null;
+            if (prefabAnim != null && boundCtrl != null)
+            {
+                prefabAnim.enabled = true;
+                prefabAnim.runtimeAnimatorController = boundCtrl;
+                if (masterAvatar != null) prefabAnim.avatar = masterAvatar;
+                PrefabUtility.SaveAsPrefabAsset(prefabRoot, "Assets/Prefabs/Player.prefab");
+            }
+            if (prefabRoot != null) PrefabUtility.UnloadPrefabContents(prefabRoot);
+
+            Selection.activeObject = boundCtrl != null ? boundCtrl : (Object)ctrl;
+            Debug.Log("[+62 Apocalypse] PlayerAnimator.controller diperbarui & di-bind ulang ke Player.prefab.");
         }
 
         [MenuItem("+62 Apocalypse/Player Sandbox/17. Pasang Pause Menu (Esc) di Game.unity", false, 76)]

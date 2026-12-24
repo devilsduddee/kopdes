@@ -273,6 +273,8 @@ MonoBehaviour:
   animator: {fileID: 2681345012798661380}
   fireRate: 0.22
   maxAimDistance: 100
+  firingHoldDuration: 0.28
+  aimHoldDuration: 2.2
   shootAudioSource: {fileID: 679594532626235627}
   shootSfxClip: {fileID: 8300000, guid: 085a64d72f1080944acf3a7a3c97491d, type: 3}
   shootSfxVolume: 0.85
