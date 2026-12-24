@@ -27,6 +27,7 @@ namespace Apocalypse62.Core
         public void LoadStoryScene()
         {
             Time.timeScale = 1f;
+            AudioListener.pause = false;
             UnlockCursor();
             SceneManager.LoadScene(storySceneName);
         }
@@ -37,6 +38,7 @@ namespace Apocalypse62.Core
         public void LoadGameScene()
         {
             Time.timeScale = 1f;
+            AudioListener.pause = false;
             SceneManager.LoadScene(gameSceneName);
         }
 
@@ -46,6 +48,7 @@ namespace Apocalypse62.Core
         public void LoadMainMenu()
         {
             Time.timeScale = 1f;
+            AudioListener.pause = false;
             UnlockCursor();
             SceneManager.LoadScene(mainMenuSceneName);
         }

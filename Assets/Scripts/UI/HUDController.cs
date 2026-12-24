@@ -1,4 +1,5 @@
 using System.Collections;
+using Apocalypse62.Core;
 using Apocalypse62.Player;
 using TMPro;
 using UnityEngine;
@@ -8,7 +9,7 @@ namespace Apocalypse62.UI
 {
     /// <summary>
     /// Mengendalikan seluruh tampilan HUD in-game: HP Bar, Wave aktif, Score,
-    /// status Amunisi Unlimited (tanpa reload), dan animasi pulse Crosshair.
+    /// status Amunisi Unlimited, animasi pulse Crosshair, end screens, serta Pause Menu (Esc).
     /// </summary>
     public class HUDController : MonoBehaviour
     {
@@ -39,9 +40,28 @@ namespace Apocalypse62.UI
         [SerializeField] private TextMeshProUGUI victoryStatsText;
         [SerializeField] private Image damageFlashOverlay;
 
+        [Header("Pause Menu (Esc)")]
+        [SerializeField] private GameObject pausePanel;
+        [SerializeField] private TextMeshProUGUI pauseStatsText;
+        [SerializeField] private GameObject pauseHintObject;
+        [SerializeField] private SceneFlowManager sceneFlowManager;
+        [SerializeField] private bool allowPauseInput = true;
+
         private Coroutine _bannerRoutine;
         private Coroutine _damageFlashRoutine;
         private int _lastKnownHp = -1;
+        private int _currentWave = 1;
+        private int _maxWave = 10;
+        private int _currentScore;
+        private bool _isPaused;
+        private bool _gameEnded;
+
+        public bool IsPaused => _isPaused;
+
+        private void Awake()
+        {
+            if (sceneFlowManager == null) sceneFlowManager = FindObjectOfType<SceneFlowManager>();
+        }
 
         private void OnEnable()
         {
@@ -57,11 +77,25 @@ namespace Apocalypse62.UI
             if (playerCombat != null) playerCombat.OnWeaponFired -= HandleWeaponFired;
         }
 
+        private void OnDestroy()
+        {
+            if (_isPaused)
+            {
+                Time.timeScale = 1f;
+                AudioListener.pause = false;
+            }
+        }
+
         private void Start()
         {
+            _isPaused = false;
+            _gameEnded = false;
+            AudioListener.pause = false;
             if (waveBannerText != null) waveBannerText.gameObject.SetActive(false);
             if (gameOverPanel != null) gameOverPanel.SetActive(false);
             if (victoryPanel != null) victoryPanel.SetActive(false);
+            if (pausePanel != null) pausePanel.SetActive(false);
+            if (pauseHintObject != null) pauseHintObject.SetActive(true);
             if (damageFlashOverlay != null) damageFlashOverlay.color = new Color(0.937f, 0.267f, 0.267f, 0f);
             if (ammoText != null) ammoText.text = "AMMO: UNLIMITED";
             UpdateWave(1, 10);
@@ -70,6 +104,13 @@ namespace Apocalypse62.UI
 
         private void Update()
         {
+            if (allowPauseInput && !_gameEnded && pausePanel != null && Input.GetKeyDown(KeyCode.Escape))
+            {
+                TogglePause();
+            }
+
+            if (_isPaused) return;
+
             if (crosshairRoot != null && crosshairRoot.localScale != Vector3.one)
             {
                 crosshairRoot.localScale = Vector3.Lerp(crosshairRoot.localScale, Vector3.one, crosshairReturnSpeed * Time.deltaTime);
@@ -114,6 +155,8 @@ namespace Apocalypse62.UI
         /// </summary>
         public void UpdateWave(int wave, int maxWave)
         {
+            _currentWave = wave;
+            _maxWave = maxWave;
             if (waveText != null)
             {
                 waveText.text = $"WAVE {wave} / {maxWave}";
@@ -125,6 +168,7 @@ namespace Apocalypse62.UI
         /// </summary>
         public void UpdateScore(int score)
         {
+            _currentScore = score;
             if (scoreText != null)
             {
                 scoreText.text = $"SCORE: {score:D4}";
@@ -141,13 +185,69 @@ namespace Apocalypse62.UI
             _bannerRoutine = StartCoroutine(ShowBannerRoutine());
         }
 
-        private IEnumerator ShowBannerRoutine()
+        /// <summary>
+        /// Mengubah status pause game via tombol Esc.
+        /// </summary>
+        public void TogglePause()
         {
-            waveBannerText.text = "WAVE SELESAI! HP PULIH";
-            waveBannerText.gameObject.SetActive(true);
-            yield return new WaitForSeconds(bannerDuration);
-            waveBannerText.gameObject.SetActive(false);
-            _bannerRoutine = null;
+            if (_gameEnded || pausePanel == null) return;
+            SetPaused(!_isPaused);
+        }
+
+        /// <summary>
+        /// Mengaktifkan atau menutup Pause Menu sambil menjaga Time.timeScale dan kursor.
+        /// </summary>
+        public void SetPaused(bool paused)
+        {
+            if (paused && _gameEnded) return;
+            _isPaused = paused;
+
+            Time.timeScale = paused ? 0f : 1f;
+            AudioListener.pause = paused;
+
+            if (pausePanel != null)
+            {
+                if (paused && pauseStatsText != null)
+                {
+                    pauseStatsText.text = $"WAVE {_currentWave} / {_maxWave}   |   SCORE: {_currentScore:D4}";
+                }
+                pausePanel.SetActive(paused);
+            }
+
+            if (crosshairRoot != null) crosshairRoot.gameObject.SetActive(!paused && !_gameEnded);
+            if (pauseHintObject != null) pauseHintObject.SetActive(!paused && !_gameEnded);
+
+            if (paused)
+            {
+                SceneFlowManager.UnlockCursor();
+            }
+            else if (!_gameEnded)
+            {
+                Cursor.lockState = CursorLockMode.Locked;
+                Cursor.visible = false;
+            }
+        }
+
+        public void ResumeGame()
+        {
+            SetPaused(false);
+        }
+
+        public void RestartFromPause()
+        {
+            _isPaused = false;
+            Time.timeScale = 1f;
+            AudioListener.pause = false;
+            if (sceneFlowManager != null) sceneFlowManager.LoadGameScene();
+        }
+
+        public void ReturnToMainMenuFromPause()
+        {
+            _isPaused = false;
+            Time.timeScale = 1f;
+            AudioListener.pause = false;
+            if (sceneFlowManager != null) sceneFlowManager.LoadMainMenu();
+            else SceneFlowManager.UnlockCursor();
         }
 
         /// <summary>
@@ -155,7 +255,7 @@ namespace Apocalypse62.UI
         /// </summary>
         public void ShowGameOver(int finalScore, int waveReached)
         {
-            if (crosshairRoot != null) crosshairRoot.gameObject.SetActive(false);
+            PrepareForEndScreen();
             if (victoryPanel != null) victoryPanel.SetActive(false);
             if (gameOverStatsText != null)
             {
@@ -169,13 +269,33 @@ namespace Apocalypse62.UI
         /// </summary>
         public void ShowVictory(int finalScore)
         {
-            if (crosshairRoot != null) crosshairRoot.gameObject.SetActive(false);
+            PrepareForEndScreen();
             if (gameOverPanel != null) gameOverPanel.SetActive(false);
             if (victoryStatsText != null)
             {
                 victoryStatsText.text = $"WAVE 10 SELESAI! KEBUN SAWIT AMAN\nTOTAL SCORE: {finalScore:D4}";
             }
             if (victoryPanel != null) victoryPanel.SetActive(true);
+        }
+
+        private void PrepareForEndScreen()
+        {
+            _gameEnded = true;
+            _isPaused = false;
+            Time.timeScale = 1f;
+            AudioListener.pause = false;
+            if (pausePanel != null) pausePanel.SetActive(false);
+            if (pauseHintObject != null) pauseHintObject.SetActive(false);
+            if (crosshairRoot != null) crosshairRoot.gameObject.SetActive(false);
+        }
+
+        private IEnumerator ShowBannerRoutine()
+        {
+            waveBannerText.text = "WAVE SELESAI! HP PULIH";
+            waveBannerText.gameObject.SetActive(true);
+            yield return new WaitForSeconds(bannerDuration);
+            waveBannerText.gameObject.SetActive(false);
+            _bannerRoutine = null;
         }
 
         private IEnumerator DamageFlashRoutine()

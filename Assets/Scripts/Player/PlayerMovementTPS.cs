@@ -74,9 +74,9 @@ namespace Apocalypse62.Player
 
         private void Update()
         {
-            if (!_canMove) return;
+            if (!_canMove || Time.timeScale <= 0f) return;
 
-            HandleCursorToggle();
+            HandleCursorRelock();
 
             _moveInput = new Vector2(
                 Input.GetAxisRaw("Horizontal"),
@@ -117,7 +117,7 @@ namespace Apocalypse62.Player
         /// </summary>
         public void TriggerJump()
         {
-            if (!_canMove) return;
+            if (!_canMove || Time.timeScale <= 0f) return;
             _jumpRequested = true;
             _jumpGraceTimer = 0.22f;
             _isGrounded = false;
@@ -171,9 +171,10 @@ namespace Apocalypse62.Player
         {
             _canMove = enabledState;
             _jumpRequested = false;
-            if (!enabledState && animator != null)
+            if (!enabledState)
             {
-                animator.SetBool(IsMovingHash, false);
+                _moveInput = Vector2.zero;
+                if (animator != null) animator.SetBool(IsMovingHash, false);
             }
         }
 
@@ -229,14 +230,10 @@ namespace Apocalypse62.Player
             cameraTransform.rotation = camRot;
         }
 
-        private static void HandleCursorToggle()
+        private static void HandleCursorRelock()
         {
-            if (Input.GetKeyDown(KeyCode.Escape))
-            {
-                Cursor.lockState = CursorLockMode.None;
-                Cursor.visible = true;
-            }
-            else if (Input.GetMouseButtonDown(0) && Cursor.lockState != CursorLockMode.Locked)
+            // Tombol Escape sekarang dikelola oleh Pause Menu di HUDController.
+            if (Input.GetMouseButtonDown(0) && Cursor.lockState != CursorLockMode.Locked)
             {
                 LockCursor();
             }

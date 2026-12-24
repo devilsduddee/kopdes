@@ -5,8 +5,8 @@ using Random = UnityEngine.Random;
 namespace Apocalypse62.Player
 {
     /// <summary>
-    /// Mengatur tembakan senjata api awal Player (tanpa reload/batas amunisi)
-    /// dengan fire rate cooldown dan efek suara tembakan beruntun.
+    /// Mengatur tembakan senjata api awal Player (tanpa reload/batas amunisi),
+    /// fire rate cooldown, efek suara tembakan, serta parameter animasi bidik/tembak.
     /// </summary>
     public class PlayerCombat : MonoBehaviour
     {
@@ -20,6 +20,10 @@ namespace Apocalypse62.Player
         [SerializeField] private float fireRate = 0.22f;
         [SerializeField] private float maxAimDistance = 100f;
 
+        [Header("Timing Pose Animasi")]
+        [SerializeField] private float firingHoldDuration = 0.28f;
+        [SerializeField] private float aimHoldDuration = 2.2f;
+
         [Header("Audio Tembakan")]
         [SerializeField] private AudioSource shootAudioSource;
         [SerializeField] private AudioClip shootSfxClip;
@@ -27,9 +31,13 @@ namespace Apocalypse62.Player
         [SerializeField] private Vector2 pitchRange = new Vector2(0.95f, 1.05f);
 
         private float _nextFireTime;
+        private float _firingHoldTimer;
+        private float _aimHoldTimer;
         private bool _canShoot = true;
 
         private static readonly int AttackHash = Animator.StringToHash("Attack");
+        private static readonly int IsFiringHash = Animator.StringToHash("isFiring");
+        private static readonly int IsAimingHash = Animator.StringToHash("isAiming");
 
         private void Awake()
         {
@@ -40,12 +48,26 @@ namespace Apocalypse62.Player
 
         private void Update()
         {
-            if (!_canShoot || Cursor.lockState != CursorLockMode.Locked) return;
+            if (Time.timeScale <= 0f) return;
 
-            if (Input.GetMouseButton(0))
+            if (_firingHoldTimer > 0f) _firingHoldTimer -= Time.deltaTime;
+            if (_aimHoldTimer > 0f) _aimHoldTimer -= Time.deltaTime;
+
+            bool holdingFire = false;
+            bool holdingAim = false;
+
+            if (_canShoot && Cursor.lockState == CursorLockMode.Locked)
             {
-                TryFireShot();
+                holdingFire = Input.GetMouseButton(0);
+                holdingAim = Input.GetMouseButton(1);
+
+                if (holdingFire)
+                {
+                    TryFireShot();
+                }
             }
+
+            UpdateAnimatorCombatState(holdingFire, holdingAim);
         }
 
         /// <summary>
@@ -53,8 +75,10 @@ namespace Apocalypse62.Player
         /// </summary>
         public bool TryFireShot()
         {
-            if (!_canShoot || Time.time < _nextFireTime) return false;
+            if (!_canShoot || Time.timeScale <= 0f || Time.time < _nextFireTime) return false;
             _nextFireTime = Time.time + fireRate;
+            _firingHoldTimer = firingHoldDuration;
+            _aimHoldTimer = aimHoldDuration;
             FireWeapon();
             return true;
         }
@@ -62,11 +86,32 @@ namespace Apocalypse62.Player
         public void SetCombatEnabled(bool enabledState)
         {
             _canShoot = enabledState;
+            if (!enabledState)
+            {
+                _firingHoldTimer = 0f;
+                _aimHoldTimer = 0f;
+                UpdateAnimatorCombatState(false, false);
+            }
+        }
+
+        private void UpdateAnimatorCombatState(bool holdingFire, bool holdingAim)
+        {
+            if (animator == null) return;
+            bool isFiring = holdingFire || _firingHoldTimer > 0f;
+            bool isAiming = isFiring || holdingAim || _aimHoldTimer > 0f;
+            animator.SetBool(IsFiringHash, isFiring);
+            animator.SetBool(IsAimingHash, isAiming);
         }
 
         private void FireWeapon()
         {
-            if (animator != null) animator.SetTrigger(AttackHash);
+            if (animator != null)
+            {
+                animator.SetBool(IsFiringHash, true);
+                animator.SetBool(IsAimingHash, true);
+                animator.SetTrigger(AttackHash);
+            }
+
             PlayShootSfx();
             OnWeaponFired?.Invoke();
             if (bulletPrefab == null || muzzlePoint == null) return;
