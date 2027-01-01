@@ -255,6 +255,9 @@ MonoBehaviour:
   jumpAudioSource: {fileID: 6583517595192531176}
   jumpSfxClip: {fileID: 8300000, guid: 7b78ee30fc574d243874851a15b50ed8, type: 3}
   jumpSfxVolume: 0.85
+  footstepSfxClip: {fileID: 8300000, guid: 37a3424ce70cbfc4ab4fddd7fd3f6d36, type: 3}
+  footstepInterval: 0.42
+  footstepVolume: 0.45
 --- !u!114 &7800225157128309531
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -320,6 +323,8 @@ MonoBehaviour:
   hitAudioSource: {fileID: 6583517595192531176}
   hitSfxClip: {fileID: 8300000, guid: dc34032777d16c441b2efa8f2c983606, type: 3}
   hitSfxVolume: 0.9
+  deathSfxClip: {fileID: 8300000, guid: 7265bdc02440e3e44800b41cd7994189, type: 3}
+  deathSfxVolume: 1
 --- !u!82 &679594532626235627
 AudioSource:
   m_ObjectHideFlags: 0

@@ -74,7 +74,8 @@ namespace Apocalypse62.EditorTools
                 if (File.Exists(entry.prefabPath))
                 {
                     GameObject root = PrefabUtility.LoadPrefabContents(entry.prefabPath);
-                    AudioSource src = root.GetComponent<AudioSource>() ?? root.AddComponent<AudioSource>();
+                    AudioSource src = root.GetComponent<AudioSource>();
+                    if (src == null) src = root.AddComponent<AudioSource>();
                     src.playOnAwake = false;
                     src.loop = false;
                     src.spatialBlend = 1f;
@@ -148,8 +149,10 @@ namespace Apocalypse62.EditorTools
             if (!File.Exists(GameScenePath)) return;
             Scene scene = EditorSceneManager.OpenScene(GameScenePath, OpenSceneMode.Single);
 
-            GameObject bgmGo = GameObject.Find("_BGM_Game") ?? new GameObject("_BGM_Game");
-            AudioSource bgmSrc = bgmGo.GetComponent<AudioSource>() ?? bgmGo.AddComponent<AudioSource>();
+            GameObject bgmGo = GameObject.Find("_BGM_Game");
+            if (bgmGo == null) bgmGo = new GameObject("_BGM_Game");
+            AudioSource bgmSrc = bgmGo.GetComponent<AudioSource>();
+            if (bgmSrc == null) bgmSrc = bgmGo.AddComponent<AudioSource>();
             bgmSrc.clip = gameBgm;
             bgmSrc.playOnAwake = true;
             bgmSrc.loop = true;
@@ -159,7 +162,8 @@ namespace Apocalypse62.EditorTools
             HUDController hud = Object.FindObjectOfType<HUDController>();
             if (hud != null)
             {
-                AudioSource uiSrc = hud.GetComponent<AudioSource>() ?? hud.gameObject.AddComponent<AudioSource>();
+                AudioSource uiSrc = hud.GetComponent<AudioSource>();
+                if (uiSrc == null) uiSrc = hud.gameObject.AddComponent<AudioSource>();
                 uiSrc.playOnAwake = false;
                 uiSrc.loop = false;
                 uiSrc.spatialBlend = 0f;
@@ -197,7 +201,8 @@ namespace Apocalypse62.EditorTools
             T ui = Object.FindObjectOfType<T>();
             if (ui != null)
             {
-                AudioSource src = ui.GetComponent<AudioSource>() ?? ui.gameObject.AddComponent<AudioSource>();
+                AudioSource src = ui.GetComponent<AudioSource>();
+                if (src == null) src = ui.gameObject.AddComponent<AudioSource>();
                 src.playOnAwake = false;
                 src.loop = false;
                 src.spatialBlend = 0f;

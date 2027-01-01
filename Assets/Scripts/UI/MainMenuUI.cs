@@ -63,7 +63,8 @@ namespace Apocalypse62.UI
         private void PlayClickSfx()
         {
             if (uiClickClip == null) return;
-            if (uiAudioSource == null) uiAudioSource = GetComponent<AudioSource>() ?? gameObject.AddComponent<AudioSource>();
+            if (uiAudioSource == null) uiAudioSource = GetComponent<AudioSource>();
+            if (uiAudioSource == null) uiAudioSource = gameObject.AddComponent<AudioSource>();
             uiAudioSource.playOnAwake = false;
             uiAudioSource.spatialBlend = 0f;
             uiAudioSource.PlayOneShot(uiClickClip, uiSfxVolume);

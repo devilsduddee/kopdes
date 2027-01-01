@@ -22,4 +22,11 @@ MonoBehaviour:
   attackHitDelay: 0.48
   scoreValue: 250
   isExploder: 0
+  isInvulnerable: 0
   prefab: {fileID: 8163845846414440282, guid: a3b6e225170d69f4595047118b29c6a4, type: 3}
+  growlSfxClip: {fileID: 8300000, guid: df9f8c65d6a28ff4baa7c8eeb58845bf, type: 3}
+  attackSfxClip: {fileID: 8300000, guid: 0eb3967e577af4b4d969fbbe5a0cf2c6, type: 3}
+  hitSfxClip: {fileID: 8300000, guid: 9cd9e6f1f7268f346b2f86dd23fe1605, type: 3}
+  deathSfxClip: {fileID: 8300000, guid: 0b5eb87fab43b2e4dab05acf9a25d86b, type: 3}
+  explodeSfxClip: {fileID: 0}
+  voicePitch: 0.82

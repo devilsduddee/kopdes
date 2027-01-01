@@ -119,9 +119,8 @@ namespace Apocalypse62.Enemy
             shape.radius = 0.30f;
 
             ParticleSystemRenderer psr = go.GetComponent<ParticleSystemRenderer>();
-            Shader shader = additive
-                ? (Shader.Find("Legacy Shaders/Particles/Additive") ?? Shader.Find("Sprites/Default"))
-                : (Shader.Find("Legacy Shaders/Particles/Alpha Blended") ?? Shader.Find("Sprites/Default"));
+            Shader shader = Shader.Find(additive ? "Legacy Shaders/Particles/Additive" : "Legacy Shaders/Particles/Alpha Blended");
+            if (shader == null) shader = Shader.Find("Sprites/Default");
 
             Material mat = new Material(shader);
             mat.mainTexture = _softCircleTex;
