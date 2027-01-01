@@ -33,6 +33,11 @@ namespace Apocalypse62.Enemy
         [SerializeField] private LayerMask obstacleMask = ~0;
         [SerializeField] private float deathDestroyDelay = 2.4f;
 
+        [Header("Audio SFX")]
+        [SerializeField] private AudioSource sfxAudioSource;
+        [SerializeField, Range(0f, 1f)] private float sfxVolume = 0.85f;
+        [SerializeField] private Vector2 growlIntervalRange = new Vector2(4.5f, 9.5f);
+
         private static readonly int IsMovingHash = Animator.StringToHash("isMoving");
         private static readonly int AttackHash = Animator.StringToHash("Attack");
         private static readonly int DeathHash = Animator.StringToHash("Death");
@@ -50,6 +55,7 @@ namespace Apocalypse62.Enemy
         private int _currentHP;
         private float _nextAttackTime;
         private float _nextTargetSearchTime;
+        private float _nextGrowlTime;
         private bool _isAttacking;
         private bool _isDead;
         private bool _isMovingState;
@@ -74,6 +80,8 @@ namespace Apocalypse62.Enemy
             _collider = GetComponent<CapsuleCollider>();
             if (animator == null) animator = GetComponentInChildren<Animator>();
             if (healthBar == null) healthBar = GetComponentInChildren<ZombieHealthBar>(true);
+            if (sfxAudioSource == null && !IsExploder) sfxAudioSource = GetComponent<AudioSource>();
+            _nextGrowlTime = Time.time + Random.Range(1.5f, growlIntervalRange.y);
 
             _renderers = GetComponentsInChildren<Renderer>(true);
             _flashBlock = new MaterialPropertyBlock();
@@ -153,6 +161,7 @@ namespace Apocalypse62.Enemy
                 _rb.velocity = new Vector3(steerDir.x * MoveSpeed, _rb.velocity.y, steerDir.z * MoveSpeed);
                 _rb.angularVelocity = Vector3.zero;
                 SetMovingAnim(true);
+                TryPlayGrowlSfx();
             }
             else
             {
@@ -181,6 +190,10 @@ namespace Apocalypse62.Enemy
             {
                 Die();
             }
+            else if (zombieData != null)
+            {
+                PlayZombieSfx(zombieData.HitSfxClip, sfxVolume * 0.85f);
+            }
         }
 
         private IEnumerator PerformMeleeAttackRoutine()
@@ -192,6 +205,7 @@ namespace Apocalypse62.Enemy
             {
                 animator.SetTrigger(AttackHash);
             }
+            if (zombieData != null) PlayZombieSfx(zombieData.AttackSfxClip, sfxVolume);
 
             yield return new WaitForSeconds(AttackHitDelay);
 
@@ -216,7 +230,8 @@ namespace Apocalypse62.Enemy
             _isDead = true;
 
             if (healthBar != null) healthBar.Hide();
-            ExplosionEffectUtility.Spawn(transform.position + Vector3.up * 1.0f);
+            AudioClip explodeClip = zombieData != null ? zombieData.ExplodeSfxClip : null;
+            ExplosionEffectUtility.Spawn(transform.position + Vector3.up * 1.0f, explodeClip, 1f);
 
             if (_playerHealth != null && _playerHealth.CurrentHP > 0)
             {
@@ -260,6 +275,7 @@ namespace Apocalypse62.Enemy
             {
                 _rb.isKinematic = true;
             }
+            if (zombieData != null) PlayZombieSfx(zombieData.DeathSfxClip, sfxVolume);
 
             if (_waveManager != null)
             {
@@ -325,6 +341,31 @@ namespace Apocalypse62.Enemy
             if (animator == null || _isMovingState == moving) return;
             _isMovingState = moving;
             animator.SetBool(IsMovingHash, moving);
+        }
+
+        private void TryPlayGrowlSfx()
+        {
+            if (IsExploder || zombieData == null || zombieData.GrowlSfxClip == null) return;
+            if (Time.time < _nextGrowlTime) return;
+            _nextGrowlTime = Time.time + Random.Range(growlIntervalRange.x, growlIntervalRange.y);
+            PlayZombieSfx(zombieData.GrowlSfxClip, sfxVolume * 0.55f);
+        }
+
+        private void PlayZombieSfx(AudioClip clip, float volume)
+        {
+            if (clip == null) return;
+            if (sfxAudioSource == null)
+            {
+                sfxAudioSource = gameObject.AddComponent<AudioSource>();
+                sfxAudioSource.playOnAwake = false;
+                sfxAudioSource.spatialBlend = 1f;
+                sfxAudioSource.rolloffMode = AudioRolloffMode.Linear;
+                sfxAudioSource.minDistance = 4f;
+                sfxAudioSource.maxDistance = 32f;
+            }
+            float basePitch = zombieData != null ? zombieData.VoicePitch : 1f;
+            sfxAudioSource.pitch = basePitch * Random.Range(0.92f, 1.08f);
+            sfxAudioSource.PlayOneShot(clip, Mathf.Clamp01(volume));
         }
 
         private IEnumerator HitFlashRoutine()

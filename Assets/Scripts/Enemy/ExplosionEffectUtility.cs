@@ -12,10 +12,29 @@ namespace Apocalypse62.Enemy
 
         public static void Spawn(Vector3 worldCenter)
         {
+            Spawn(worldCenter, null, 1f);
+        }
+
+        public static void Spawn(Vector3 worldCenter, AudioClip explosionClip, float volume = 1f)
+        {
             EnsureSoftParticleTexture();
 
             GameObject root = new GameObject("VFX_TabungGasExplosion");
             root.transform.position = worldCenter;
+
+            float destroyDelay = 1.8f;
+            if (explosionClip != null)
+            {
+                AudioSource src = root.AddComponent<AudioSource>();
+                src.playOnAwake = false;
+                src.loop = false;
+                src.spatialBlend = 0.85f;
+                src.rolloffMode = AudioRolloffMode.Linear;
+                src.minDistance = 6f;
+                src.maxDistance = 48f;
+                src.PlayOneShot(explosionClip, Mathf.Clamp01(volume));
+                destroyDelay = Mathf.Max(destroyDelay, explosionClip.length + 0.25f);
+            }
 
             CreateBurstEmitter(
                 root.transform,
@@ -59,7 +78,7 @@ namespace Apocalypse62.Enemy
             flash.intensity = 4.2f;
             Object.Destroy(lightGo, 0.25f);
 
-            Object.Destroy(root, 1.8f);
+            Object.Destroy(root, destroyDelay);
         }
 
         private static void CreateBurstEmitter(

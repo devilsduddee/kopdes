@@ -35,6 +35,11 @@ namespace Apocalypse62.UI
         [SerializeField] private Button nextButton;
         [SerializeField] private Button skipButton;
 
+        [Header("Audio UI")]
+        [SerializeField] private AudioSource uiAudioSource;
+        [SerializeField] private AudioClip uiClickClip;
+        [SerializeField, Range(0f, 1f)] private float uiSfxVolume = 0.85f;
+
         [Header("Slides & Pacing")]
         [SerializeField] private float charsPerSecond = 55f;
         [SerializeField] private StorySlide[] slides =
@@ -102,6 +107,7 @@ namespace Apocalypse62.UI
 
         private void HandleNextClicked()
         {
+            PlayClickSfx();
             if (_isTyping)
             {
                 FinishTypingImmediately();
@@ -118,8 +124,18 @@ namespace Apocalypse62.UI
             }
         }
 
+        private void PlayClickSfx()
+        {
+            if (uiClickClip == null) return;
+            if (uiAudioSource == null) uiAudioSource = GetComponent<AudioSource>() ?? gameObject.AddComponent<AudioSource>();
+            uiAudioSource.playOnAwake = false;
+            uiAudioSource.spatialBlend = 0f;
+            uiAudioSource.PlayOneShot(uiClickClip, uiSfxVolume);
+        }
+
         private void HandleSkipClicked()
         {
+            PlayClickSfx();
             EnterGame();
         }
 

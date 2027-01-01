@@ -14,10 +14,12 @@ namespace Apocalypse62.Player
         [SerializeField] private MonoBehaviour waveManagerRef;
         [SerializeField] private MonoBehaviour hudControllerRef;
 
-        [Header("Audio Hit")]
+        [Header("Audio Hit & Mati")]
         [SerializeField] private AudioSource hitAudioSource;
         [SerializeField] private AudioClip hitSfxClip;
         [SerializeField, Range(0f, 1f)] private float hitSfxVolume = 0.90f;
+        [SerializeField] private AudioClip deathSfxClip;
+        [SerializeField, Range(0f, 1f)] private float deathSfxVolume = 1.0f;
 
         public event Action<int, int> OnHealthChanged;
 
@@ -47,17 +49,17 @@ namespace Apocalypse62.Player
         {
             if (_isDead || amount <= 0) return;
 
-            if (hitAudioSource != null && hitSfxClip != null)
-            {
-                hitAudioSource.PlayOneShot(hitSfxClip, hitSfxVolume);
-            }
-
             currentHP = Mathf.Max(0, currentHP - amount);
             NotifyHud();
 
             if (currentHP <= 0)
             {
                 HandleDeath();
+            }
+            else if (hitAudioSource != null && hitSfxClip != null)
+            {
+                hitAudioSource.pitch = 1f;
+                hitAudioSource.PlayOneShot(hitSfxClip, hitSfxVolume);
             }
         }
 
@@ -74,6 +76,15 @@ namespace Apocalypse62.Player
         private void HandleDeath()
         {
             _isDead = true;
+            if (hitAudioSource != null)
+            {
+                AudioClip clip = deathSfxClip != null ? deathSfxClip : hitSfxClip;
+                if (clip != null)
+                {
+                    hitAudioSource.pitch = 1f;
+                    hitAudioSource.PlayOneShot(clip, deathSfxVolume);
+                }
+            }
             if (_movement != null) _movement.SetControlEnabled(false);
             if (_combat != null) _combat.SetCombatEnabled(false);
 

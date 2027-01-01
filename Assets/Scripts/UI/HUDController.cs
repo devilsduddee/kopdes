@@ -47,6 +47,16 @@ namespace Apocalypse62.UI
         [SerializeField] private SceneFlowManager sceneFlowManager;
         [SerializeField] private bool allowPauseInput = true;
 
+        [Header("Audio UI & BGM")]
+        [SerializeField] private AudioSource uiAudioSource;
+        [SerializeField] private AudioSource gameplayBgmSource;
+        [SerializeField] private AudioClip uiClickClip;
+        [SerializeField] private AudioClip waveClearClip;
+        [SerializeField] private AudioClip victoryClip;
+        [SerializeField] private AudioClip gameOverClip;
+        [SerializeField] private AudioClip pauseToggleClip;
+        [SerializeField, Range(0f, 1f)] private float uiSfxVolume = 0.85f;
+
         private Coroutine _bannerRoutine;
         private Coroutine _damageFlashRoutine;
         private int _lastKnownHp = -1;
@@ -61,6 +71,7 @@ namespace Apocalypse62.UI
         private void Awake()
         {
             if (sceneFlowManager == null) sceneFlowManager = FindObjectOfType<SceneFlowManager>();
+            EnsureUiAudioSource();
         }
 
         private void OnEnable()
@@ -180,9 +191,15 @@ namespace Apocalypse62.UI
         /// </summary>
         public void ShowWaveResetBanner()
         {
+            PlayUiSfx(waveClearClip);
             if (waveBannerText == null) return;
             if (_bannerRoutine != null) StopCoroutine(_bannerRoutine);
             _bannerRoutine = StartCoroutine(ShowBannerRoutine());
+        }
+
+        public void PlayUiClick()
+        {
+            PlayUiSfx(uiClickClip);
         }
 
         /// <summary>
@@ -200,10 +217,12 @@ namespace Apocalypse62.UI
         public void SetPaused(bool paused)
         {
             if (paused && _gameEnded) return;
+            bool stateChanged = _isPaused != paused;
             _isPaused = paused;
 
             Time.timeScale = paused ? 0f : 1f;
             AudioListener.pause = paused;
+            if (stateChanged) PlayUiSfx(pauseToggleClip);
 
             if (pausePanel != null)
             {
@@ -230,11 +249,13 @@ namespace Apocalypse62.UI
 
         public void ResumeGame()
         {
+            PlayUiClick();
             SetPaused(false);
         }
 
         public void RestartFromPause()
         {
+            PlayUiClick();
             _isPaused = false;
             Time.timeScale = 1f;
             AudioListener.pause = false;
@@ -243,6 +264,7 @@ namespace Apocalypse62.UI
 
         public void ReturnToMainMenuFromPause()
         {
+            PlayUiClick();
             _isPaused = false;
             Time.timeScale = 1f;
             AudioListener.pause = false;
@@ -256,6 +278,7 @@ namespace Apocalypse62.UI
         public void ShowGameOver(int finalScore, int waveReached)
         {
             PrepareForEndScreen();
+            PlayUiSfx(gameOverClip);
             if (victoryPanel != null) victoryPanel.SetActive(false);
             if (gameOverStatsText != null)
             {
@@ -270,6 +293,7 @@ namespace Apocalypse62.UI
         public void ShowVictory(int finalScore)
         {
             PrepareForEndScreen();
+            PlayUiSfx(victoryClip);
             if (gameOverPanel != null) gameOverPanel.SetActive(false);
             if (victoryStatsText != null)
             {
@@ -284,9 +308,27 @@ namespace Apocalypse62.UI
             _isPaused = false;
             Time.timeScale = 1f;
             AudioListener.pause = false;
+            if (gameplayBgmSource != null) gameplayBgmSource.Stop();
             if (pausePanel != null) pausePanel.SetActive(false);
             if (pauseHintObject != null) pauseHintObject.SetActive(false);
             if (crosshairRoot != null) crosshairRoot.gameObject.SetActive(false);
+        }
+
+        private void EnsureUiAudioSource()
+        {
+            if (uiAudioSource == null) uiAudioSource = GetComponent<AudioSource>();
+            if (uiAudioSource == null) uiAudioSource = gameObject.AddComponent<AudioSource>();
+            uiAudioSource.playOnAwake = false;
+            uiAudioSource.loop = false;
+            uiAudioSource.spatialBlend = 0f;
+            uiAudioSource.ignoreListenerPause = true;
+        }
+
+        private void PlayUiSfx(AudioClip clip)
+        {
+            if (clip == null) return;
+            EnsureUiAudioSource();
+            uiAudioSource.PlayOneShot(clip, uiSfxVolume);
         }
 
         private IEnumerator ShowBannerRoutine()

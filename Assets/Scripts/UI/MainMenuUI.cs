@@ -14,6 +14,11 @@ namespace Apocalypse62.UI
         [SerializeField] private Button quitButton;
         [SerializeField] private bool openStoryBeforeGame = true;
 
+        [Header("Audio UI")]
+        [SerializeField] private AudioSource uiAudioSource;
+        [SerializeField] private AudioClip uiClickClip;
+        [SerializeField, Range(0f, 1f)] private float uiSfxVolume = 0.85f;
+
         private void Awake()
         {
             Time.timeScale = 1f;
@@ -43,6 +48,7 @@ namespace Apocalypse62.UI
 
         private void HandleStartClicked()
         {
+            PlayClickSfx();
             if (sceneFlowManager == null) return;
             if (openStoryBeforeGame) sceneFlowManager.LoadStoryScene();
             else sceneFlowManager.LoadGameScene();
@@ -50,7 +56,17 @@ namespace Apocalypse62.UI
 
         private void HandleQuitClicked()
         {
+            PlayClickSfx();
             if (sceneFlowManager != null) sceneFlowManager.QuitGame();
+        }
+
+        private void PlayClickSfx()
+        {
+            if (uiClickClip == null) return;
+            if (uiAudioSource == null) uiAudioSource = GetComponent<AudioSource>() ?? gameObject.AddComponent<AudioSource>();
+            uiAudioSource.playOnAwake = false;
+            uiAudioSource.spatialBlend = 0f;
+            uiAudioSource.PlayOneShot(uiClickClip, uiSfxVolume);
         }
     }
 }

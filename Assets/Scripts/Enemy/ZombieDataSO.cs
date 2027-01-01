@@ -27,6 +27,14 @@ namespace Apocalypse62.Enemy
         [SerializeField] private bool isInvulnerable;
         [SerializeField] private GameObject prefab;
 
+        [Header("Audio SFX")]
+        [SerializeField] private AudioClip growlSfxClip;
+        [SerializeField] private AudioClip attackSfxClip;
+        [SerializeField] private AudioClip hitSfxClip;
+        [SerializeField] private AudioClip deathSfxClip;
+        [SerializeField] private AudioClip explodeSfxClip;
+        [SerializeField, Range(0.5f, 1.6f)] private float voicePitch = 1f;
+
         public string ZombieId => zombieId;
         public string DisplayName => displayName;
         public int MaxHP => maxHP;
@@ -39,6 +47,31 @@ namespace Apocalypse62.Enemy
         public bool IsExploder => isExploder;
         public bool IsInvulnerable => isInvulnerable;
         public GameObject Prefab => prefab;
+        public AudioClip GrowlSfxClip => growlSfxClip;
+        public AudioClip AttackSfxClip => attackSfxClip;
+        public AudioClip HitSfxClip => hitSfxClip;
+        public AudioClip DeathSfxClip => deathSfxClip;
+        public AudioClip ExplodeSfxClip => explodeSfxClip;
+        public float VoicePitch => voicePitch;
+
+        /// <summary>
+        /// Mengatur klip SFX zombie dari Editor wizard.
+        /// </summary>
+        public void ConfigureAudio(
+            AudioClip growl,
+            AudioClip attack,
+            AudioClip hit,
+            AudioClip death,
+            AudioClip explode,
+            float pitch = 1f)
+        {
+            growlSfxClip = growl;
+            attackSfxClip = attack;
+            hitSfxClip = hit;
+            deathSfxClip = death;
+            explodeSfxClip = explode;
+            voicePitch = pitch;
+        }
 
         /// <summary>
         /// Mengisi nilai konfigurasi secara terprogram dari Editor wizard.

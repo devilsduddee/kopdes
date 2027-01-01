@@ -37,10 +37,13 @@ namespace Apocalypse62.Player
         [Header("Animation")]
         [SerializeField] private Animator animator;
 
-        [Header("Audio Lompat")]
+        [Header("Audio Lompat & Langkah")]
         [SerializeField] private AudioSource jumpAudioSource;
         [SerializeField] private AudioClip jumpSfxClip;
         [SerializeField, Range(0f, 1f)] private float jumpSfxVolume = 0.85f;
+        [SerializeField] private AudioClip footstepSfxClip;
+        [SerializeField] private float footstepInterval = 0.42f;
+        [SerializeField, Range(0f, 1f)] private float footstepVolume = 0.45f;
 
         private Rigidbody _rb;
         private Vector2 _moveInput;
@@ -50,6 +53,7 @@ namespace Apocalypse62.Player
         private bool _isGrounded = true;
         private bool _jumpRequested;
         private float _jumpGraceTimer;
+        private float _footstepTimer;
         private float _targetZoomDistance;
         private float _currentZoomDistance;
 
@@ -110,6 +114,25 @@ namespace Apocalypse62.Player
                 animator.SetBool(IsMovingHash, _moveInput.sqrMagnitude > 0.01f);
                 animator.SetBool(IsGroundedHash, _isGrounded);
             }
+
+            UpdateFootstepAudio();
+        }
+
+        private void UpdateFootstepAudio()
+        {
+            if (jumpAudioSource == null || footstepSfxClip == null) return;
+            if (!_isGrounded || _moveInput.sqrMagnitude < 0.05f)
+            {
+                _footstepTimer = 0.08f;
+                return;
+            }
+
+            _footstepTimer -= Time.deltaTime;
+            if (_footstepTimer > 0f) return;
+
+            _footstepTimer = footstepInterval;
+            jumpAudioSource.pitch = Random.Range(0.92f, 1.08f);
+            jumpAudioSource.PlayOneShot(footstepSfxClip, footstepVolume);
         }
 
         /// <summary>
@@ -124,6 +147,7 @@ namespace Apocalypse62.Player
 
             if (jumpAudioSource != null && jumpSfxClip != null)
             {
+                jumpAudioSource.pitch = 1f;
                 jumpAudioSource.PlayOneShot(jumpSfxClip, jumpSfxVolume);
             }
 
