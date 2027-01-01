@@ -37,12 +37,13 @@ namespace Apocalypse62.EditorTools
         [MenuItem("+62 Apocalypse/Player Sandbox/16. Polish PlayerAnimator (6 Klip)", false, 75)]
         public static void PolishPlayerAnimator()
         {
-            SetClipLoop(IdleFbx, true);
-            SetClipLoop(IdleFiringFbx, true);
-            SetClipLoop(RunAimFbx, true);
-            SetClipLoop(RunBasicFbx, true);
-            SetClipLoop(RunNoAimFbx, true);
-            SetClipLoop(JumpAimFbx, false);
+            Avatar idleAvatar = AssetDatabase.LoadAssetAtPath<Avatar>(IdleFbx);
+            SetClipLoop(IdleFbx, true, null);
+            SetClipLoop(IdleFiringFbx, true, idleAvatar);
+            SetClipLoop(RunAimFbx, true, idleAvatar);
+            SetClipLoop(RunBasicFbx, true, idleAvatar);
+            SetClipLoop(RunNoAimFbx, true, idleAvatar);
+            SetClipLoop(JumpAimFbx, false, idleAvatar);
 
             AnimationClip idleClip = LoadFirstClip(IdleFbx);
             AnimationClip idleFireClip = LoadFirstClip(IdleFiringFbx);
@@ -303,26 +304,37 @@ namespace Apocalypse62.EditorTools
             foreach (var c in conditions) t.AddCondition(c.mode, 0f, c.param);
         }
 
-        private static void SetClipLoop(string fbxPath, bool loop)
+        private static void SetClipLoop(string fbxPath, bool loop, Avatar sourceAvatar)
         {
             ModelImporter imp = AssetImporter.GetAtPath(fbxPath) as ModelImporter;
             if (imp == null) return;
+            bool changed = false;
+            if (imp.animationType != ModelImporterAnimationType.Human) { imp.animationType = ModelImporterAnimationType.Human; changed = true; }
+            if (sourceAvatar != null && (imp.avatarSetup != ModelImporterAvatarSetup.CopyFromOther || imp.sourceAvatar != sourceAvatar))
+            {
+                imp.avatarSetup = ModelImporterAvatarSetup.CopyFromOther;
+                imp.sourceAvatar = sourceAvatar;
+                changed = true;
+            }
             ModelImporterClipAnimation[] clips = imp.clipAnimations;
             if (clips == null || clips.Length == 0) clips = imp.defaultClipAnimations;
-            bool changed = false;
+            bool wantLockXZ = fbxPath != RunBasicFbx;
             for (int i = 0; i < clips.Length; i++)
             {
-                if (clips[i].loopTime != loop)
+                if (clips[i].loopTime != loop || clips[i].lockRootPositionXZ != wantLockXZ)
                 {
+                    if (clips[i].name == "mixamo.com") clips[i].name = Path.GetFileNameWithoutExtension(fbxPath);
                     clips[i].loopTime = loop;
+                    clips[i].lockRootRotation = true;
+                    clips[i].lockRootHeightY = true;
+                    clips[i].lockRootPositionXZ = wantLockXZ;
+                    clips[i].keepOriginalOrientation = true;
+                    clips[i].keepOriginalPositionY = true;
+                    clips[i].keepOriginalPositionXZ = wantLockXZ;
                     changed = true;
                 }
             }
-            if (changed)
-            {
-                imp.clipAnimations = clips;
-                imp.SaveAndReimport();
-            }
+            if (changed) { imp.clipAnimations = clips; imp.SaveAndReimport(); }
         }
 
         private static AnimationClip LoadFirstClip(string fbxPath)
@@ -350,13 +362,13 @@ namespace Apocalypse62.EditorTools
         }
 
         private static TextMeshProUGUI CreateAnchoredTmp(Transform parent, string name, string text,
-            TMP_FontAsset font, float size, Color color, TextAlignmentOptions align, Vector2 pos, Vector2 rectSize)
+            TMP_FontAsset font, float size, Color color, TextAlignmentOptions align, Vector2 pos, Vector2 rectSize, float anchorY = 1f)
         {
             GameObject go = new GameObject(name);
             go.transform.SetParent(parent, false);
             RectTransform rt = go.AddComponent<RectTransform>();
-            rt.anchorMin = new Vector2(0.5f, 1f);
-            rt.anchorMax = new Vector2(0.5f, 1f);
+            rt.anchorMin = new Vector2(0.5f, anchorY);
+            rt.anchorMax = new Vector2(0.5f, anchorY);
             rt.pivot = new Vector2(0.5f, 0.5f);
             rt.anchoredPosition = pos;
             rt.sizeDelta = rectSize;
@@ -373,21 +385,7 @@ namespace Apocalypse62.EditorTools
         private static void CreateCenteredTmp(Transform parent, string name, string text,
             TMP_FontAsset font, float size, Color color, Vector2 rectSize)
         {
-            GameObject go = new GameObject(name);
-            go.transform.SetParent(parent, false);
-            RectTransform rt = go.AddComponent<RectTransform>();
-            rt.anchorMin = new Vector2(0.5f, 0.5f);
-            rt.anchorMax = new Vector2(0.5f, 0.5f);
-            rt.pivot = new Vector2(0.5f, 0.5f);
-            rt.anchoredPosition = Vector2.zero;
-            rt.sizeDelta = rectSize;
-            TextMeshProUGUI tmp = go.AddComponent<TextMeshProUGUI>();
-            tmp.text = text;
-            if (font != null) tmp.font = font;
-            tmp.fontSize = size;
-            tmp.color = color;
-            tmp.alignment = TextAlignmentOptions.Center;
-            tmp.ForceMeshUpdate(true);
+            CreateAnchoredTmp(parent, name, text, font, size, color, TextAlignmentOptions.Center, Vector2.zero, rectSize, 0.5f);
         }
 
         private static void DestroyChildIfExists(Transform parent, string name)
